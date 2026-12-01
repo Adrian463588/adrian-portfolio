@@ -14,6 +14,6 @@
 
 ## 3. Delivery
 
-- [ ] Verify the Vercel branch preview.
+- [x] Confirm the Vercel preview build is ready. HTTP and UI verification requires Vercel SSO.
 - [ ] Verify Apple Safari on iOS and macOS.
-- [ ] Merge after mandatory browser checks and verify production.
+- [x] Record the release decision. Track the merge and production smoke checks on PR #13.

@@ -56,4 +56,4 @@ Samsung Internet still applies its dark-page coloring to the mascot inside the o
 | AC-02 Safari iOS and macOS | Blocked | Apple hardware or remote Apple browsers are required. |
 | AC-03 HTML/assets, console, dependencies and production build | Passed locally | Clean hybrid build, 50 referenced assets, no added dependencies and no captured uncaught browser error on the 404 route. |
 | AC-03 Provider integration coverage, security, SEO, WebGL and About flows | Passed with a documented baseline failure | Local FAQ, live Groq response, chat guardrails, route tests, existing WebGL and SEO checks, and seven About tests passed. The bubble assertion reproduced on the production baseline. |
-| AC-01 and AC-03 Vercel preview and production | Not Verified in local QA | See the branch's deployment check for Vercel build status. Production requires the outstanding Safari acceptance checks. |
+| AC-01 and AC-03 Vercel deployment | Preview build passed. Preview HTTP and UI checks blocked by Vercel SSO. | The maintainer requested release with Apple Safari verification deferred. Production smoke results will be recorded on PR #13. |
