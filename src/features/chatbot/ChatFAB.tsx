@@ -38,13 +38,13 @@ export const ChatFAB = forwardRef<HTMLButtonElement, ChatFABProps>(function Chat
       <div
         ref={closingAnchorRef}
         aria-hidden="true"
-        className="pointer-events-none fixed bottom-5 right-5 z-40 h-16 w-16 opacity-0"
+        className="mascot-launcher-position pointer-events-none fixed z-40 h-16 w-16 opacity-0"
       />
     );
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5">
+    <div className="mascot-launcher-position fixed z-50 flex items-center gap-2.5">
       {showInvitation && !reducedMotion && (
         <div
           data-testid="mascot-invitation-pill"
@@ -71,7 +71,8 @@ export const ChatFAB = forwardRef<HTMLButtonElement, ChatFABProps>(function Chat
         aria-label="Open Ask Adrian AI assistant"
         aria-expanded={false}
         aria-controls="ask-adrian-dialog"
-        className="group relative flex h-16 w-16 items-center justify-center rounded-full border border-[#65C8F5]/40 bg-[#0D1017]/95 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-md transition-[transform,border-color,box-shadow] duration-200 hover:scale-[1.04] hover:border-[#65C8F5]/80 hover:shadow-[0_14px_36px_rgba(101,200,245,0.18)] active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65C8F5]"
+        data-reduced-motion={reducedMotion}
+        className="group relative flex h-16 w-16 items-center justify-center rounded-full border border-[#65C8F5]/40 bg-[#0D1017]/95 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-md hover:border-[#65C8F5]/80 hover:shadow-[0_14px_36px_rgba(101,200,245,0.18)] active:border-[#65C8F5]/80 data-[reduced-motion=false]:transition-[transform,border-color,box-shadow] data-[reduced-motion=false]:duration-200 data-[reduced-motion=false]:hover:scale-[1.04] data-[reduced-motion=false]:active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65C8F5]"
       >
         <AdrianMascot
           state={mascotState}
