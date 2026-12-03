@@ -55,6 +55,9 @@ function hasValidBinaryHeader(filePath) {
   if (filePath.endsWith(".ico")) {
     return buf[0] === 0x00 && buf[1] === 0x00 && buf[2] === 0x01 && buf[3] === 0x00;
   }
+  if (filePath.endsWith(".pdf")) {
+    return buf.subarray(0, 5).toString("ascii") === "%PDF-";
+  }
   return true;
 }
 
@@ -76,7 +79,7 @@ const referenced = new Set([
 for (const file of sourceFiles) {
   const content = fs.readFileSync(file, "utf8");
   for (const match of content.matchAll(
-    /["'`](\/(?:images|projects)\/[^"'`]+\.(?:webp|png|jpg|jpeg|svg)|\/og-image\.png)["'`]/g
+    /["'`](\/(?:images|projects|documents)\/[^"'`]+\.(?:webp|png|jpg|jpeg|svg|pdf)|\/og-image\.png)["'`]/g
   )) {
     referenced.add(match[1]);
   }
