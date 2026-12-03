@@ -102,6 +102,15 @@ Project metadata is synchronized offline so the exported static site never calls
    npm run test:e2e
    ```
 
+## Updating the Public Master CV
+
+The Hero section links directly to a static, privacy-sanitized CV at `public/documents/Adrian-Syah-Abidin-CV.pdf` (`/documents/Adrian-Syah-Abidin-CV.pdf`), served with non-immutable `Cache-Control` and `Content-Disposition: attachment` headers in `vercel.json`.
+
+To publish a revised CV:
+1. Validate the updated PDF for clean metadata, zero embedded JavaScript/attachments, selectable text, and zero private personal data (phone, residential address, DOB, national ID, signature).
+2. Replace `public/documents/Adrian-Syah-Abidin-CV.pdf` using the exact same filename so existing hero links stay unchanged.
+3. Run `npm run validate:assets`, `npm run test`, and `npm run test:e2e -- tests/e2e/cv-download.spec.ts` before deploying.
+
 ## Local Development
 
 ```bash

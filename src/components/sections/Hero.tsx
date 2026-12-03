@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { MagneticSurface } from "@/components/motion/MagneticSurface";
 import { RollText } from "@/components/motion/RollText";
 import { TypewriterText } from "@/components/motion/TypewriterText";
@@ -123,6 +123,20 @@ export function Hero() {
               >
                 <span>View My Work</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </MagneticSurface>
+
+            <MagneticSurface strength={0.18}>
+              <a
+                href="/documents/Adrian-Syah-Abidin-CV.pdf"
+                download="Adrian-Syah-Abidin-CV.pdf"
+                className="active-press group inline-flex min-h-[46px] items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-[#15171C]/90 px-6 py-2.5 text-sm font-medium text-[#F2F0EC] backdrop-blur-sm transition-colors hover:border-[#65C8F5] hover:bg-[#1C1F26]/90"
+              >
+                <Download
+                  className="h-4 w-4 shrink-0 text-[#65C8F5] transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transform-none"
+                  aria-hidden="true"
+                />
+                <RollText>Download CV</RollText>
               </a>
             </MagneticSurface>
 
