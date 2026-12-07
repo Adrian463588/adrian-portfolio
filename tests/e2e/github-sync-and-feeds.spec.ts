@@ -8,26 +8,41 @@ const axeSource = fs.readFileSync(
 );
 
 test.describe("GitHub live sync, enriched SEO resources, JSON-LD @graph & normalized feeds", () => {
-  test("renders updated Dec 2026 repositories, sync metadata, and safe view switching on /projects/", async ({
+  test("renders updated Dec 2026 repositories, official GitHub banners, clean count UI without sync jargon, and view switching on /projects/", async ({
     page,
   }) => {
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
     await page.goto("/projects/", { waitUntil: "networkidle" });
-    await expect(page.getByTestId("catalog-sync-meta")).toBeVisible();
+    await expect(page.getByTestId("catalog-sync-meta")).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText("Synced GitHub");
+    await expect(page.locator("body")).not.toContainText("Snapshot fallback");
     await expect(page.getByRole("link", { name: "Market Plus", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "GenomePlus", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "FinancePlus Indonesia", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "ShieldPlus", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "RemotePlus", exact: true })).toBeVisible();
 
+    for (const bannerSrc of [
+      "/projects/market-plus-banner.webp",
+      "/projects/genomeplus-banner.webp",
+      "/projects/financeplus-indonesia-banner.webp",
+      "/projects/shield-plus-banner.webp",
+      "/projects/remote-plus-banner.webp",
+    ]) {
+      const img = page.locator(`img[src$="${bannerSrc}"]`);
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toBeVisible();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    }
+
     await page.getByRole("button", { name: /Index/i }).click();
     await expect(page.getByRole("link", { name: "Open case study for Market Plus" })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test("renders enriched resource clusters, guides, glossary, and bidirectional links", async ({
+  test("renders enriched flagship product clusters, guides, banners, and bidirectional links on /resources/", async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -35,17 +50,33 @@ test.describe("GitHub live sync, enriched SEO resources, JSON-LD @graph & normal
 
     await page.goto("/resources/", { waitUntil: "networkidle" });
     await expect(
-      page.getByRole("heading", { name: /Local-First Rust, Tauri & Cross-Platform Workstations/i })
+      page.getByRole("heading", { name: /Local-First Workstations & Open-Source Software/i })
     ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /Local RAG & On-Device AI Architecture for Android/i })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /Shared Rust Cores for Tauri v2, Iced & Kotlin Multiplatform/i })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /Offline-First Engineering Glossary/i })
-    ).toBeVisible();
+    for (const guidePattern of [
+      /Market Plus: Offline Multi-Asset Market Intelligence & Backtesting Workstation/i,
+      /GenomePlus: Offline Windows Bioinformatics & Quantitative Breeding Workbench/i,
+      /ShieldPlus: Open-Source Local-First Windows Endpoint Security Companion/i,
+      /FinancePlus Indonesia: Offline Double-Entry Accounting for Windows & Android/i,
+      /RemotePlus: Offline Android Universal IR Remote, Tuya LAN Hub & Local AI/i,
+      /Local RAG & On-Device AI Architecture for Android/i,
+      /Shared Rust Cores for Tauri v2, Iced & Kotlin Multiplatform/i,
+      /Offline-First Engineering Glossary/i,
+    ]) {
+      await expect(page.getByRole("link", { name: guidePattern })).toBeVisible();
+    }
+
+    for (const bannerSrc of [
+      "/projects/market-plus-banner.webp",
+      "/projects/genomeplus-banner.webp",
+      "/projects/shield-plus-banner.webp",
+      "/projects/financeplus-indonesia-banner.webp",
+      "/projects/remote-plus-banner.webp",
+    ]) {
+      const img = page.locator(`img[src$="${bannerSrc}"]`).first();
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toBeVisible();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    }
 
     await page.goto("/resources/local-rag-on-device-android-architecture/", {
       waitUntil: "networkidle",
@@ -54,7 +85,9 @@ test.describe("GitHub live sync, enriched SEO resources, JSON-LD @graph & normal
 
     await page.goto("/projects/market-plus/", { waitUntil: "networkidle" });
     await expect(
-      page.getByRole("link", { name: /Shared Rust Cores for Tauri v2, Iced & Kotlin Multiplatform/i })
+      page.getByRole("link", {
+        name: /Market Plus: Offline Multi-Asset Market Intelligence & Backtesting Workstation/i,
+      })
     ).toBeVisible();
 
     expect(errors).toEqual([]);
@@ -108,7 +141,7 @@ test.describe("GitHub live sync, enriched SEO resources, JSON-LD @graph & normal
     expect(resourcesFeedRes.headers()["content-type"]).toContain("application/json");
     const resourcesFeed = await resourcesFeedRes.json();
     expect(resourcesFeed.url).toBe("https://adriansyahabidin.vercel.app/api/resources.json");
-    expect(resourcesFeed.count).toBe(10);
+    expect(resourcesFeed.count).toBe(15);
     expect(
       resourcesFeed.resources.every(
         (r: { status: string; indexable: boolean }) =>
@@ -150,6 +183,8 @@ test.describe("GitHub live sync, enriched SEO resources, JSON-LD @graph & normal
   }
 
   for (const route of [
+    "/resources/market-plus-offline-multi-asset-research-workstation/",
+    "/resources/genomeplus-offline-windows-bioinformatics-workbench/",
     "/resources/local-rag-on-device-android-architecture/",
     "/resources/rust-tauri-kmp-offline-workstation-architecture/",
     "/resources/offline-first-engineering-glossary/",

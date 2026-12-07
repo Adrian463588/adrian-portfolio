@@ -2,6 +2,37 @@ import type { TopicCluster } from "@/types/seo";
 
 export const TOPIC_CLUSTERS: TopicCluster[] = [
   {
+    id: "local-first-workstations",
+    name: "Local-First Workstations & Open-Source Software",
+    summary:
+      "Desktop and Android tools built with shared Rust engines, Tauri v2, UniFFI, Iced, and SQLite WAL for offline market research, bioinformatics, double-entry accounting, and Windows endpoint security.",
+    pillarSlug: "market-plus-offline-multi-asset-research-workstation",
+    projectSlugs: [
+      "market-plus",
+      "genomeplus",
+      "shield-plus",
+      "financeplus-indonesia",
+      "automate-plus",
+    ],
+  },
+  {
+    id: "offline-first-android",
+    name: "Offline-First Android Apps & Local AI Tools",
+    summary:
+      "Local-first Kotlin Multiplatform and Jetpack Compose applications backed by SQLite FTS5, sqlite-vec, SQLCipher, llama.cpp JNI, LiteRT-LM, infrared profiles, and Tuya LAN control.",
+    pillarSlug: "remote-plus-offline-android-ir-remote-tuya-lan-hub",
+    projectSlugs: [
+      "remote-plus",
+      "quran-plus",
+      "chat-buddy",
+      "med-bot",
+      "english-prep-ai",
+      "adzan-plus",
+      "notif-plus",
+      "signal-booster",
+    ],
+  },
+  {
     id: "qa-devops-automation",
     name: "QA Test Automation & Multi-Framework Engineering",
     summary:
@@ -26,37 +57,6 @@ export const TOPIC_CLUSTERS: TopicCluster[] = [
       "biosignal-stress-pipeline",
       "heart-rate-monitor",
       "wear-quick-notes",
-    ],
-  },
-  {
-    id: "offline-first-android",
-    name: "Offline-First Android & Local RAG Architecture",
-    summary:
-      "Local-first Kotlin Multiplatform and Jetpack Compose utilities backed by SQLite FTS5, sqlite-vec, SQLCipher, llama.cpp JNI, and LiteRT-LM without mandatory telemetry or subscription gates.",
-    pillarSlug: "local-rag-on-device-android-architecture",
-    projectSlugs: [
-      "quran-plus",
-      "chat-buddy",
-      "med-bot",
-      "english-prep-ai",
-      "adzan-plus",
-      "notif-plus",
-      "signal-booster",
-      "remote-plus",
-    ],
-  },
-  {
-    id: "local-first-workstations",
-    name: "Local-First Rust, Tauri & Cross-Platform Workstations",
-    summary:
-      "Shared Rust analytical engines bridged over Tauri v2, UniFFI, Iced, and SQLite WAL for offline market research, bioinformatics, double-entry accounting, and endpoint inspection.",
-    pillarSlug: "rust-tauri-kmp-offline-workstation-architecture",
-    projectSlugs: [
-      "market-plus",
-      "genomeplus",
-      "financeplus-indonesia",
-      "shield-plus",
-      "automate-plus",
     ],
   },
   {

@@ -286,9 +286,9 @@ export function buildResourcesHubJsonLd(entries: SeoResourceEntry[] = getPublish
           "@type": "WebPage",
           "@id": hubUrl,
         },
-        name: `Engineering Resources & Tools | ${SITE_CONFIG.name}`,
+        name: `Engineering Resources & Open-Source Software Guides | ${SITE_CONFIG.name}`,
         description:
-          "Engineering guides, transparent tool comparisons, and verified browser calculators spanning QA automation, offline-first Android, coffee extraction math, and perfumery formulas.",
+          "First-party product guides, architecture notes, tool comparisons, and verified browser calculators for Market Plus, GenomePlus, ShieldPlus, FinancePlus Indonesia, RemotePlus, AutomatePlus, QuranPlus, Coffee Creator, and ParfumCreator.",
         author: { "@id": ENTITY_IDS.person },
         publisher: { "@id": ENTITY_IDS.person },
         isPartOf: { "@id": ENTITY_IDS.website },
@@ -331,10 +331,14 @@ export function buildResourcesHubJsonLd(entries: SeoResourceEntry[] = getPublish
   };
 }
 
-export function buildResourceDetailJsonLd(entry: SeoResourceEntry) {
+export function buildResourceDetailJsonLd(
+  entry: SeoResourceEntry,
+  imagePath: string = SITE_CONFIG.ogImage.url
+) {
   const pageUrl = canonicalUrl(`/resources/${entry.slug}/`);
   const cluster = getClusterById(entry.clusterId);
   const publishedDate = entry.publishedAt ?? entry.reviewedAt;
+  const resolvedImage = absoluteAssetUrl(imagePath || SITE_CONFIG.ogImage.url);
   const graph: Array<Record<string, unknown>> = [
     {
       "@type": entry.kind === "tool" ? "WebApplication" : "TechArticle",
@@ -353,7 +357,7 @@ export function buildResourceDetailJsonLd(entry: SeoResourceEntry) {
       author: { "@id": ENTITY_IDS.person },
       publisher: { "@id": ENTITY_IDS.person },
       isPartOf: { "@id": ENTITY_IDS.website },
-      image: absoluteAssetUrl(SITE_CONFIG.ogImage.url),
+      image: resolvedImage,
       ...(entry.kind === "tool"
         ? {
             applicationCategory: "UtilitiesApplication",

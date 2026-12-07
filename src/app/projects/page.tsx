@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const { projects: catalogProjects, meta: syncMeta } = await getLiveProjectsCatalog();
+  const { projects: catalogProjects } = await getLiveProjectsCatalog();
   const projectsJsonLd = buildProjectsCollectionJsonLd(catalogProjects);
 
   return (
@@ -69,7 +69,7 @@ export default async function ProjectsPage() {
           </div>
         </div>
 
-        <ProjectExplorer items={catalogProjects} syncMeta={syncMeta} />
+        <ProjectExplorer items={catalogProjects} />
       </div>
     </div>
   );

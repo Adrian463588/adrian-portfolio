@@ -88,7 +88,10 @@ export default async function ResourceDetailPage({
   const relatedResources = resource.relatedResourceSlugs
     .map((rSlug) => getResourceBySlug(rSlug))
     .filter((res): res is NonNullable<typeof res> => Boolean(res));
-  const structuredData = buildResourceDetailJsonLd(resource);
+  const structuredData = buildResourceDetailJsonLd(
+    resource,
+    relatedProjects[0]?.screenshots[0]?.src
+  );
 
   return (
     <>
