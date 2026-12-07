@@ -58,6 +58,14 @@ function toRouteFromOutHtml(fullHtmlPath) {
   return `/${rel}`;
 }
 
+function slugifyRepoName(name) {
+  return String(name)
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 function loadKnownProjectSlugs() {
   const slugs = new Set();
   const overridesPath = path.join(rootDir, "src/data/project-overrides.ts");
@@ -65,11 +73,15 @@ function loadKnownProjectSlugs() {
   for (const match of overridesSrc.matchAll(/slug:\s*"([^"]+)"/g)) {
     slugs.add(match[1]);
   }
-  const snapshotPath = path.join(rootDir, "src/data/github-snapshot.json");
+  const snapshotPath = path.join(rootDir, "src/data/github-repositories.json");
   if (fs.existsSync(snapshotPath)) {
     const snap = JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
-    for (const repo of snap.repos ?? []) {
-      if (repo.slug) slugs.add(repo.slug);
+    for (const repo of snap.repositories ?? []) {
+      if (repo.slug) {
+        slugs.add(repo.slug);
+      } else if (repo.name) {
+        slugs.add(slugifyRepoName(repo.name));
+      }
     }
   }
   return slugs;

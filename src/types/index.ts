@@ -86,7 +86,11 @@ export interface Project {
   license?: string;
   language?: string;
   stars?: number;
+  forks?: number;
+  archived?: boolean;
   hasCiWorkflow?: boolean;
+  hasDetailPage?: boolean;
+  catalogSource?: "github-live" | "github-snapshot" | "curated";
   sourceReferences: string[];
   problemStatement?: string;
   proposedSolution?: string;
@@ -111,6 +115,7 @@ export interface GitHubRepoSnapshot {
   archived: boolean;
   license: string | null;
   stars: number;
+  forks?: number;
   defaultBranch: string;
   createdAt: string;
   updatedAt: string;

@@ -115,8 +115,9 @@ export function getProjectActions(project: Project): ProjectActionLinks {
       ? project.repositoryUrl
       : undefined;
 
+  const hasDetailPage = project.hasDetailPage !== false;
   return {
-    detailUrl: project.slug ? `/projects/${project.slug}/` : undefined,
+    detailUrl: project.slug && hasDetailPage ? `/projects/${project.slug}/` : undefined,
     repoUrl,
     demoUrl: isVerifiedLiveDemoUrl(project.demoUrl, repoUrl) ? project.demoUrl : undefined,
     releaseUrl:
@@ -192,10 +193,13 @@ function inferCategory(repo: GitHubRepoSnapshot): ProjectCategory {
   if (/cypress|selenium|appium|qa|e2e|performance-testing|automateplus/.test(haystack)) {
     return "QA & Test Automation";
   }
+  if (/endpoint-security|antivirus|shieldplus|nuclei/.test(haystack)) {
+    return "Cybersecurity";
+  }
   if (/terraform|kubernetes|k8s|prometheus|grafana|devops|gitops|githubaction|sanbercode.*devops/.test(haystack)) {
     return "DevOps & DevSecOps";
   }
-  if (/creditrisk|ledgerscope|fintech|afortunado/.test(haystack)) {
+  if (/creditrisk|ledgerscope|fintech|afortunado|market-plus|financeplus|quantitative-finance/.test(haystack)) {
     return "Finance & FinTech";
   }
   if (/biosignal|stress|mlops|rag|llm|ai|sistempakar|machinelearning/.test(haystack)) {
@@ -207,7 +211,7 @@ function inferCategory(repo: GitHubRepoSnapshot): ProjectCategory {
   if (repo.language === "Go" || /api|backend|rails|laravel/.test(haystack)) {
     return "Backend Engineering";
   }
-  if (repo.language === "Rust" || /tauri|windows|controller|screensharing/.test(haystack)) {
+  if (repo.language === "Rust" || /tauri|windows|controller|screensharing|genome/.test(haystack)) {
     return "Desktop & Systems Engineering";
   }
   if (repo.language === "TypeScript" || repo.language === "JavaScript") {
@@ -268,6 +272,10 @@ function buildDefaultProject(repo: GitHubRepoSnapshot): Project {
     license: repo.license || undefined,
     language: repo.language || undefined,
     stars: repo.stars,
+    forks: repo.forks ?? 0,
+    archived: repo.archived,
+    hasDetailPage: true,
+    catalogSource: "github-snapshot",
     sourceReferences: [repo.htmlUrl],
   };
 }
@@ -305,6 +313,10 @@ export function mergeGitHubAndOverrides(
       license: rest.license ?? base.license,
       language: rest.language ?? base.language,
       stars: repo.stars,
+      forks: repo.forks ?? 0,
+      archived: repo.archived,
+      hasDetailPage: true,
+      catalogSource: "github-snapshot",
       sourceReferences: Array.from(new Set([...(rest.sourceReferences || []), repo.htmlUrl])),
     };
     results.push(merged);

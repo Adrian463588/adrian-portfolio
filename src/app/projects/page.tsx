@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site.config";
-import { projects } from "@/data/projects";
+import { getLiveProjectsCatalog } from "@/lib/github-live";
 import { ProjectExplorer } from "@/components/projects/ProjectExplorer";
-import { buildProjectsCollectionJsonLd, canonicalPath, canonicalUrl } from "@/lib/seo";
+import {
+  buildProjectsCollectionJsonLd,
+  canonicalPath,
+  canonicalUrl,
+  serializeJsonLd,
+} from "@/lib/seo";
+
+export const revalidate = 3600;
 
 const pageTitle = `${SITE_CONFIG.projectsTitle} | ${SITE_CONFIG.name}`;
 
@@ -31,14 +38,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProjectsPage() {
-  const projectsJsonLd = buildProjectsCollectionJsonLd(projects);
+export default async function ProjectsPage() {
+  const { projects: catalogProjects, meta: syncMeta } = await getLiveProjectsCatalog();
+  const projectsJsonLd = buildProjectsCollectionJsonLd(catalogProjects);
 
   return (
     <div className="min-h-[calc(100vh-68px)] bg-[#08090C]/82 px-6 py-12 backdrop-blur-[2px] sm:py-16">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectsJsonLd) }}
       />
       <div className="mx-auto max-w-[1280px] space-y-10">
         <div className="space-y-4 border-b border-white/10 pb-8">
@@ -61,7 +69,7 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        <ProjectExplorer items={projects} />
+        <ProjectExplorer items={catalogProjects} syncMeta={syncMeta} />
       </div>
     </div>
   );

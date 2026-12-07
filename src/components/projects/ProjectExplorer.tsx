@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import type { Project, ProjectCategory, ProjectTier } from "@/types";
+import type { LiveCatalogSyncMeta } from "@/lib/github-live";
 import {
   filterProjects,
   getAvailableCategories,
@@ -18,12 +19,13 @@ import { useMotion } from "@/context/MotionContext";
 
 interface ProjectExplorerProps {
   items: Project[];
+  syncMeta?: LiveCatalogSyncMeta;
 }
 
 type OriginFilter = "all" | "professional" | "personal" | "academic" | "experiment";
 type ViewMode = "gallery" | "index";
 
-export function ProjectExplorer({ items }: ProjectExplorerProps) {
+export function ProjectExplorer({ items, syncMeta }: ProjectExplorerProps) {
   const pathname = usePathname();
   const { canHover, qualityMode } = useMotion();
 
@@ -379,11 +381,23 @@ export function ProjectExplorer({ items }: ProjectExplorerProps) {
 
       {/* Result count bar + contextual active filter reset */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="sr-only">Projects</h2>
-        <p aria-live="polite" className="text-xs text-[#A7ADB7]">
-          Showing <span className="font-mono font-semibold text-[#F2F0EC]">{filtered.length}</span>{" "}
-          of <span className="font-mono font-semibold text-[#F2F0EC]">{items.length}</span> projects
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h2 className="sr-only">Projects</h2>
+          <p aria-live="polite" className="text-xs text-[#A7ADB7]">
+            Showing <span className="font-mono font-semibold text-[#F2F0EC]">{filtered.length}</span>{" "}
+            of <span className="font-mono font-semibold text-[#F2F0EC]">{items.length}</span> projects
+          </p>
+          {syncMeta && (
+            <p
+              data-testid="catalog-sync-meta"
+              title={syncMeta.warning}
+              className="font-mono text-[11px] text-[#A7ADB7]"
+            >
+              · {syncMeta.status === "fallback" ? "Snapshot fallback" : "Synced GitHub"}{" "}
+              {syncMeta.syncedAt.slice(0, 10)} ({syncMeta.totalPublicRepos} public repos)
+            </p>
+          )}
+        </div>
 
         {hasActiveFilter && (
           <button
@@ -429,58 +443,93 @@ export function ProjectExplorer({ items }: ProjectExplorerProps) {
         </div>
       ) : (
         <div className="relative divide-y divide-white/10 border-y border-white/10">
-          {filtered.map((project, index) => (
-            <div
-              key={project.id}
-              onPointerMove={(e) => {
-                if (!canHover || qualityMode === "reduced" || e.pointerType === "touch") return;
-                setHoveredPreview({ project, x: e.clientX, y: e.clientY });
-              }}
-              onPointerLeave={() =>
-                setHoveredPreview((prev) => ({ ...prev, project: null }))
-              }
-              className="group grid grid-cols-1 gap-2 py-4 transition-colors hover:bg-white/[0.025] md:grid-cols-12 md:items-center md:gap-4"
-            >
-              <span className="font-mono text-xs text-[#65C8F5] md:col-span-1">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+          {filtered.map((project, index) => {
+            const actions = getProjectActions(project);
+            return (
+              <div
+                key={project.id}
+                onPointerMove={(e) => {
+                  if (!canHover || qualityMode === "reduced" || e.pointerType === "touch") return;
+                  setHoveredPreview({ project, x: e.clientX, y: e.clientY });
+                }}
+                onPointerLeave={() =>
+                  setHoveredPreview((prev) => ({ ...prev, project: null }))
+                }
+                className="group grid grid-cols-1 gap-2 py-4 transition-colors hover:bg-white/[0.025] md:grid-cols-12 md:items-center md:gap-4"
+              >
+                <span className="font-mono text-xs text-[#65C8F5] md:col-span-1">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
 
-              <div className="min-w-0 md:col-span-5">
-                <Link
-                  href={getProjectActions(project).detailUrl ?? "/projects/"}
-                  prefetch={false}
-                  className="font-display block truncate text-base font-bold text-[#F2F0EC] transition-colors group-hover:text-[#65C8F5]"
-                >
-                  {project.title}
-                </Link>
-                {project.projectOrigin === "fork" && project.upstreamCredit && (
-                  <p className="truncate text-xs text-amber-300">
-                    {project.upstreamCredit}
-                  </p>
-                )}
+                <div className="min-w-0 md:col-span-5">
+                  {actions.detailUrl ? (
+                    <Link
+                      href={actions.detailUrl}
+                      prefetch={false}
+                      className="font-display block truncate text-base font-bold text-[#F2F0EC] transition-colors group-hover:text-[#65C8F5]"
+                    >
+                      {project.title}
+                    </Link>
+                  ) : actions.repoUrl ? (
+                    <a
+                      href={actions.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-display block truncate text-base font-bold text-[#F2F0EC] transition-colors group-hover:text-[#65C8F5]"
+                    >
+                      {project.title}
+                    </a>
+                  ) : (
+                    <Link
+                      href="/projects/"
+                      prefetch={false}
+                      className="font-display block truncate text-base font-bold text-[#F2F0EC] transition-colors group-hover:text-[#65C8F5]"
+                    >
+                      {project.title}
+                    </Link>
+                  )}
+                  {project.projectOrigin === "fork" && project.upstreamCredit && (
+                    <p className="truncate text-xs text-amber-300">
+                      {project.upstreamCredit}
+                    </p>
+                  )}
+                </div>
+
+                <span className="text-xs text-[#A7ADB7] md:col-span-3">
+                  {project.category}
+                </span>
+
+                <span className="truncate text-xs text-[#D6D9DF] md:col-span-2">
+                  {project.technologies.slice(0, 2).join(" · ")}
+                </span>
+
+                <div className="md:col-span-1 md:text-right">
+                  {actions.detailUrl ? (
+                    <Link
+                      href={actions.detailUrl}
+                      prefetch={false}
+                      aria-label={`Open case study for ${project.title}`}
+                      className="inline-flex min-h-[36px] items-center justify-end gap-1 text-xs font-medium text-[#65C8F5]"
+                    >
+                      <span>Open</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : actions.repoUrl ? (
+                    <a
+                      href={actions.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open GitHub repository for ${project.title}`}
+                      className="inline-flex min-h-[36px] items-center justify-end gap-1 text-xs font-medium text-[#65C8F5]"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
               </div>
-
-              <span className="text-xs text-[#A7ADB7] md:col-span-3">
-                {project.category}
-              </span>
-
-              <span className="truncate text-xs text-[#D6D9DF] md:col-span-2">
-                {project.technologies.slice(0, 2).join(" · ")}
-              </span>
-
-              <div className="md:col-span-1 md:text-right">
-                <Link
-                  href={getProjectActions(project).detailUrl ?? "/projects/"}
-                  prefetch={false}
-                  aria-label={`Open case study for ${project.title}`}
-                  className="inline-flex min-h-[36px] items-center justify-end gap-1 text-xs font-medium text-[#65C8F5]"
-                >
-                  <span>Open</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
 
           <ProjectHoverPreview
             project={hoveredPreview.project}

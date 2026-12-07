@@ -30,7 +30,7 @@ describe("V10 Advanced SEO catalog validation & anti-spam gate", () => {
     });
     expect(summary.issues).toEqual([]);
     expect(summary.valid).toBe(true);
-    expect(summary.publishedCount).toBe(7);
+    expect(summary.publishedCount).toBe(10);
     expect(summary.gatedCount).toBe(2);
   });
 
@@ -49,6 +49,16 @@ describe("V10 Advanced SEO catalog validation & anti-spam gate", () => {
     expect(urls).toContain(
       "https://adriansyahabidin.vercel.app/resources/coffee-brew-ratio-extraction-calculator/"
     );
+    expect(urls).toContain(
+      "https://adriansyahabidin.vercel.app/resources/local-rag-on-device-android-architecture/"
+    );
+    expect(urls).toContain(
+      "https://adriansyahabidin.vercel.app/resources/rust-tauri-kmp-offline-workstation-architecture/"
+    );
+    expect(urls).toContain(
+      "https://adriansyahabidin.vercel.app/resources/offline-first-engineering-glossary/"
+    );
+    expect(TOPIC_CLUSTERS.some((c) => c.id === "local-first-workstations")).toBe(true);
     expect(urls.some((u) => u.includes("adzan-plus-vs-al-azan-offline-prayer"))).toBe(false);
     expect(urls.some((u) => u.includes("parfum-creator-vs-perfumers-world-comparison"))).toBe(false);
   });
@@ -61,6 +71,16 @@ describe("V10 Advanced SEO catalog validation & anti-spam gate", () => {
     expect(stressLinks.some((r) => r.slug === "ppg-watch-stress-detection-android-architecture")).toBe(
       true
     );
+
+    const marketLinks = getResourcesForProject("market-plus");
+    expect(
+      marketLinks.some((r) => r.slug === "rust-tauri-kmp-offline-workstation-architecture")
+    ).toBe(true);
+
+    const chatBuddyLinks = getResourcesForProject("chat-buddy");
+    expect(
+      chatBuddyLinks.some((r) => r.slug === "local-rag-on-device-android-architecture")
+    ).toBe(true);
   });
 
   it("flags synthetic draft marked indexable or comparison missing disclosure", () => {

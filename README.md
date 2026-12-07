@@ -33,7 +33,7 @@ Enterprise engineering engagements at **Berijalan Techno Center — ACC Group** 
 
 ## Architecture & Stack
 
-- **Framework:** Next.js 16 (App Router, statically prerendered `/`, `/projects/`, `/projects/[slug]/`, `/resources/`, `/resources/[slug]/` routes + Node.js serverless `POST /api/chat/`)
+- **Framework:** Next.js 16 (App Router; ISR `revalidate = 3600` on `/projects/` + statically prerendered `/`, `/projects/[slug]/`, `/resources/`, `/resources/[slug]/` + serverless `/api/chat/`, `/api/projects.json/`, `/api/resources.json/`)
 - **AI Portfolio Assistant (`Ask Adrian`):** Canonical knowledge base `knowledge/adrian-knowledge.json`, deterministic bilingual FAQ-first routing, PII/secret guardrails, visitor rate limits + daily budget caps, and ordered provider fallback (`Groq -> Gemini -> OpenRouter Free -> Local Fallback`; see [docs/deployment/VERCEL_ASK_ADRIAN_SETUP.md](docs/deployment/VERCEL_ASK_ADRIAN_SETUP.md))
 - **Quick Profile Share & Static QR:** Double-click (desktop), Pointer Events double-tap (touchscreens), or click the Hero `QrCode` action to open `ProfileShareDialog` featuring static high-contrast SVG QR ([public/images/profile/portfolio-qr.svg](public/images/profile/portfolio-qr.svg)), Clipboard copy + fallback, and Web Share API support.
 - **Language:** TypeScript (`strict: true`)
@@ -84,21 +84,27 @@ adrian-portfolio/
 
 ## Updating Projects & Verifying Locally
 
-Project metadata is synchronized offline so the exported static site never calls GitHub APIs at runtime:
+Project metadata combines an offline snapshot fallback with 1-hour cached live GitHub reconciliation (`src/lib/github-live.ts`):
 
-1. Sync public repositories from `@Adrian463588` (optionally set `GITHUB_TOKEN` locally; never commit tokens or use `NEXT_PUBLIC_*`):
+1. Refresh the local snapshot from `@Adrian463588` (optionally set `GITHUB_TOKEN` locally; never commit tokens or use `NEXT_PUBLIC_*`):
    ```bash
    npm run sync:github
    ```
 2. Curate flagship rankings, case study narratives, and screenshots in `src/data/project-overrides.ts`, `src/data/curated-projects.ts`, and `src/lib/projects.ts` (`FEATURED_PROJECT_ORDER`).
-3. Run the full verification pipeline:
+3. Rebuild the Ask Adrian knowledge payload and validate SEO / JSON-LD contracts:
+   ```bash
+   npm run knowledge:build
+   npm run knowledge:validate
+   npm run seo:validate
+   ```
+4. Run the full verification pipeline:
    ```bash
    npm run validate:assets
    npm run lint
    npm run typecheck
    npm run test
    npm run build
-   npm run validate:assets
+   npm run seo:report
    npm run test:e2e
    ```
 

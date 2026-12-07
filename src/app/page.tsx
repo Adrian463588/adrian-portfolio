@@ -9,7 +9,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { projects } from "@/data/projects";
 import { certifications } from "@/data/certifications";
-import { buildHomeJsonLd, canonicalPath } from "@/lib/seo";
+import { buildHomeJsonLd, canonicalPath, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: {
@@ -24,7 +24,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
       />
       <Hero />
       <SelectedWork />

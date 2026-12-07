@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SITE_CONFIG } from "@/config/site.config";
 import { projects } from "@/data/projects";
 import { getProjectBySlug } from "@/lib/projects";
-import { canonicalPath, canonicalUrl } from "@/lib/seo";
+import { canonicalPath, canonicalUrl, serializeJsonLd } from "@/lib/seo";
 import {
   buildResourceDetailJsonLd,
   getClusterById,
@@ -94,7 +94,7 @@ export default async function ResourceDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
       <ResourceDetailView
         resource={resource}

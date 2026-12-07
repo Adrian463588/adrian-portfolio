@@ -1,0 +1,27 @@
+# Sprint Task Ledger: Projects Sync, Resources SEO & JSON Layer
+
+## 1. Baseline Recovery & Characterization
+- [x] Inspect `AGENTS.md`, `02_CONTINUE_PROJECT.md`, `03_SKILLS_AND_TOOLS.md`, `sync-github.mjs`, `src/lib/projects.ts`, `src/lib/seo.ts`, `src/lib/seo-resources.ts`, `src/app/projects/`, `src/app/resources/`, `src/data/`, `scripts/seo-cli.mjs`.
+- [x] Diff live `https://api.github.com/users/Adrian463588/repos` against `src/data/github-repositories.json` (79 snapshot vs 84 live: 5 new repos + 19 updated pushes).
+- [x] Establish green baseline checks (`eslint`, `tsc --noEmit`, `seo:validate`, `vitest`: 16 files / 84 tests).
+- [x] Create isolated branch `feat/github-sync-seo-structured-data` leaving existing untracked prompt docs untouched.
+- [x] Write & verify characterization tests for existing routes, SEO contracts, and GitHub sync invariants before feature edits.
+
+## 2. Repository-Driven Projects Layer & Live GitHub Cache
+- [x] Write RED TDD unit tests for `src/lib/github-live.ts` (pagination, ETag 304 reuse, 1h cache hit, API error/403 fallback, curated-no-repo flag, unbuilt live-repo action link guard) and extended `sync-github.mjs` (`forks`).
+- [x] Sync `src/data/github-repositories.json` to current Dec 7, 2026 live state (`84` repos) via `npm run sync:github` and reconcile curated overrides in `src/data/project-overrides.ts` for new & updated repos (`market-plus`, `genomeplus`, `financeplus-indonesia`, `ShieldPlus`, `RemotePlus`, `android-stress-detection`, `QuranPlus`, `coffee-creator`, `ChatBuddy`, `NotifPlus`, etc.).
+- [x] Implement `src/lib/github-live.ts`, upgrade `src/app/projects/page.tsx` (`export const revalidate = 3600`), add accessible non-blocking sync status notice to `ProjectExplorer`, and ensure safe link handling in `ProjectCard` / `getProjectActions`.
+
+## 3. Resources SEO Enrichment & Humanizer Audit
+- [x] Update `src/data/seo/topic-clusters.ts`, `src/data/seo/keyword-map.ts`, and `src/data/seo/resources.ts` to cover active Dec 2026 projects (`local-rag-on-device-android-architecture`, `rust-tauri-kmp-offline-workstation-architecture`, `offline-first-engineering-glossary`) + enrich existing entries.
+- [x] Fix `scripts/seo-cli.mjs` snapshot path (`github-repositories.json`) and verify Humanizer (no AI-slop clichés, verified first-party evidence only).
+
+## 4. Structured JSON-LD `@graph` & Read-Only JSON Endpoints
+- [x] Write RED TDD tests verifying enriched `ItemList` + `#person`/`#website` `@graph` nodes, `datePublished`/`dateModified`/`mainEntityOfPage`, `<` escaping (`\u003c`), and `/api/projects.json` + `/api/resources.json` normalized payloads.
+- [x] Update `src/lib/seo.ts`, `src/lib/seo-resources.ts`, `src/app/projects/`, `src/app/resources/`, and implement `src/app/api/projects.json/route.ts` & `src/app/api/resources.json/route.ts`.
+
+## 5. Verification, Docs, Skills Lock & Delivery
+- [x] Rebuild derived knowledge JSON (`npm run knowledge:build` + `npm run knowledge:validate`).
+- [x] Write `docs/seo/SKILLS_LOCK.md` and `docs/seo/ARCHITECTURE_GITHUB_SYNC_JSONLD.md`; update `README.md` and `CHANGELOG.md`.
+- [x] Run full regression gate (`lint`, `typecheck`, `test`, `build`, `validate:assets`, `seo:report`, Playwright + `axe-core` E2E across responsive viewports & reduced motion, `check:secrets`, `gitleaks`).
+- [x] Capture visual evidence of `/projects/`, `/resources/`, and JSON-LD/JSON endpoints; prepare clean commit, branch push, PR merge, and live Vercel production verification.

@@ -51,6 +51,49 @@ function getIssuedCredentials(items: CertificationEntry[]) {
     }));
 }
 
+export function serializeJsonLd(payload: unknown): string {
+  return JSON.stringify(payload).replace(/</g, "\\u003c");
+}
+
+export function getSiteIdentityGraphNodes(credentials: ReturnType<typeof getIssuedCredentials> = []) {
+  return [
+    {
+      "@type": "WebSite",
+      "@id": ENTITY_IDS.website,
+      url: canonicalUrl("/"),
+      name: SITE_CONFIG.name,
+      alternateName: [...SITE_CONFIG.alternateNames],
+      description: SITE_CONFIG.description,
+      inLanguage: SITE_CONFIG.language,
+      publisher: { "@id": ENTITY_IDS.person },
+    },
+    {
+      "@type": "Person",
+      "@id": ENTITY_IDS.person,
+      name: SITE_CONFIG.name,
+      url: canonicalUrl("/"),
+      image: absoluteAssetUrl(SITE_CONFIG.portraitImage),
+      jobTitle: SITE_CONFIG.jobTitle,
+      description: SITE_CONFIG.description,
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: SITE_CONFIG.countryCode,
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: SITE_CONFIG.alumniOf,
+      },
+      sameAs: [
+        SITE_CONFIG.profiles.github,
+        SITE_CONFIG.profiles.linkedin,
+        SITE_CONFIG.profiles.medium,
+      ],
+      ...(credentials.length > 0 ? { hasCredential: credentials } : {}),
+      knowsAbout: [...SITE_CONFIG.knowsAbout],
+    },
+  ];
+}
+
 export function buildHomeJsonLd(
   allProjects: Project[],
   certificationList: CertificationEntry[]
@@ -61,40 +104,7 @@ export function buildHomeJsonLd(
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": ENTITY_IDS.website,
-        url: canonicalUrl("/"),
-        name: SITE_CONFIG.name,
-        alternateName: [...SITE_CONFIG.alternateNames],
-        description: SITE_CONFIG.description,
-        inLanguage: SITE_CONFIG.language,
-        publisher: { "@id": ENTITY_IDS.person },
-      },
-      {
-        "@type": "Person",
-        "@id": ENTITY_IDS.person,
-        name: SITE_CONFIG.name,
-        url: canonicalUrl("/"),
-        image: absoluteAssetUrl(SITE_CONFIG.portraitImage),
-        jobTitle: SITE_CONFIG.jobTitle,
-        description: SITE_CONFIG.description,
-        address: {
-          "@type": "PostalAddress",
-          addressCountry: SITE_CONFIG.countryCode,
-        },
-        alumniOf: {
-          "@type": "CollegeOrUniversity",
-          name: SITE_CONFIG.alumniOf,
-        },
-        sameAs: [
-          SITE_CONFIG.profiles.github,
-          SITE_CONFIG.profiles.linkedin,
-          SITE_CONFIG.profiles.medium,
-        ],
-        ...(credentials.length > 0 ? { hasCredential: credentials } : {}),
-        knowsAbout: [...SITE_CONFIG.knowsAbout],
-      },
+      ...getSiteIdentityGraphNodes(credentials),
       {
         "@type": "ProfilePage",
         "@id": ENTITY_IDS.profilePage,
@@ -106,6 +116,48 @@ export function buildHomeJsonLd(
         mainEntity: { "@id": ENTITY_IDS.person },
       },
     ],
+  };
+}
+
+function buildProjectSchemaItem(project: Project) {
+  const itemUrl =
+    project.hasDetailPage !== false
+      ? canonicalUrl(`/projects/${project.slug}/`)
+      : project.repositoryUrl || canonicalUrl("/projects/");
+  const leadShot = project.screenshots[0];
+  const imageUrl = leadShot
+    ? absoluteAssetUrl(leadShot.src)
+    : absoluteAssetUrl(SITE_CONFIG.ogImage.url);
+
+  if (project.repositoryUrl) {
+    return {
+      "@type": "SoftwareSourceCode",
+      "@id": `${itemUrl}#software`,
+      url: itemUrl,
+      name: project.title,
+      description: project.seoDescription || project.summary,
+      codeRepository: project.repositoryUrl,
+      programmingLanguage: project.language || project.technologies[0],
+      keywords: project.technologies,
+      image: imageUrl,
+      ...(project.license ? { license: project.license } : {}),
+      dateModified: project.updatedAt,
+      isPartOf: { "@id": ENTITY_IDS.website },
+      author: { "@id": ENTITY_IDS.person },
+    };
+  }
+
+  return {
+    "@type": "CreativeWork",
+    "@id": `${itemUrl}#work`,
+    url: itemUrl,
+    name: project.title,
+    description: project.seoDescription || project.summary,
+    about: project.businessDomain || project.category,
+    image: imageUrl,
+    dateModified: project.updatedAt,
+    isPartOf: { "@id": ENTITY_IDS.website },
+    author: { "@id": ENTITY_IDS.person },
   };
 }
 
@@ -124,6 +176,15 @@ export function buildProjectsCollectionJsonLd(items: Project[]) {
         dateModified: getLatestModifiedDate(items),
         isPartOf: { "@id": ENTITY_IDS.website },
         author: { "@id": ENTITY_IDS.person },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: items.length,
+          itemListElement: items.map((project, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            item: buildProjectSchemaItem(project),
+          })),
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -132,44 +193,20 @@ export function buildProjectsCollectionJsonLd(items: Project[]) {
           { "@type": "ListItem", position: 2, name: "Projects", item: pageUrl },
         ],
       },
+      ...getSiteIdentityGraphNodes(),
     ],
   };
 }
 
 export function buildProjectDetailJsonLd(project: Project) {
   const pageUrl = canonicalUrl(`/projects/${project.slug}/`);
-  const leadShot = project.screenshots[0];
-  const imageUrl = leadShot
-    ? absoluteAssetUrl(leadShot.src)
-    : absoluteAssetUrl(SITE_CONFIG.ogImage.url);
-
-  const projectNode = project.repositoryUrl
-    ? {
-        "@type": "SoftwareSourceCode",
-        "@id": `${pageUrl}#software`,
-        url: pageUrl,
-        name: project.title,
-        description: project.seoDescription || project.summary,
-        codeRepository: project.repositoryUrl,
-        programmingLanguage: project.language || project.technologies[0],
-        image: imageUrl,
-        ...(project.license ? { license: project.license } : {}),
-        dateModified: project.updatedAt,
-        isPartOf: { "@id": ENTITY_IDS.website },
-        author: { "@id": ENTITY_IDS.person },
-      }
-    : {
-        "@type": "CreativeWork",
-        "@id": `${pageUrl}#work`,
-        url: pageUrl,
-        name: project.title,
-        description: project.seoDescription || project.summary,
-        about: project.businessDomain || project.category,
-        image: imageUrl,
-        dateModified: project.updatedAt,
-        isPartOf: { "@id": ENTITY_IDS.website },
-        author: { "@id": ENTITY_IDS.person },
-      };
+  const projectNode = {
+    ...buildProjectSchemaItem(project),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
+  };
 
   return {
     "@context": "https://schema.org",
@@ -193,6 +230,7 @@ export function buildProjectDetailJsonLd(project: Project) {
           },
         ],
       },
+      ...getSiteIdentityGraphNodes(),
     ],
   };
 }

@@ -28,8 +28,16 @@ const approvedPrivate = getApprovedEnterpriseProjects(curatedPrivateProjects).fi
 );
 
 export const projects: Project[] = sortProjectsEditorial([
-  ...githubProjects,
-  ...approvedPrivate,
+  ...githubProjects.map((project) => ({
+    ...project,
+    hasDetailPage: true,
+    catalogSource: "github-snapshot" as const,
+  })),
+  ...approvedPrivate.map((project) => ({
+    ...project,
+    hasDetailPage: true,
+    catalogSource: "curated" as const,
+  })),
 ]);
 
 const validation = validateProjects(projects);
