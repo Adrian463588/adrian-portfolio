@@ -77,24 +77,36 @@ test("external bubble clears portrait, adapts across desktop scroll states & cli
     top: el.getBoundingClientRect().top - 78,
     behavior: "instant",
   }));
-  await page.waitForTimeout(80);
-  const flipped = await bubble(page).evaluate((bEl) => {
-    const b = bEl.getBoundingClientRect();
-    const btn = document.querySelector('#about button[aria-label*="illustrated avatar"]')!.getBoundingClientRect();
-    const nav = document.querySelector("header")?.getBoundingClientRect();
-    const noPortraitOverlap =
-      b.bottom <= btn.top + 1 || b.top >= btn.bottom - 1 || b.right <= btn.left + 1 || b.left >= btn.right - 1;
-    return {
-      placement: bEl.getAttribute("data-placement"),
-      clearsNav: nav ? b.top >= nav.bottom - 1 : true,
-      noPortraitOverlap,
-      inViewport: b.left >= 0 && b.right <= window.innerWidth && b.bottom <= window.innerHeight,
-    };
-  });
-  expect(["bottom-center", "right-start"]).toContain(flipped.placement);
-  expect(flipped.clearsNav).toBe(true);
-  expect(flipped.noPortraitOverlap).toBe(true);
-  expect(flipped.inViewport).toBe(true);
+  await expect
+    .poll(async () =>
+      bubble(page).evaluate((bEl) => {
+        const b = bEl.getBoundingClientRect();
+        const btn = document
+          .querySelector('#about button[aria-label*="illustrated avatar"]')!
+          .getBoundingClientRect();
+        const nav = document.querySelector("header")?.getBoundingClientRect();
+        const noPortraitOverlap =
+          b.bottom <= btn.top + 1 ||
+          b.top >= btn.bottom - 1 ||
+          b.right <= btn.left + 1 ||
+          b.left >= btn.right - 1;
+        return {
+          validPlacement: ["bottom-center", "right-start"].includes(
+            bEl.getAttribute("data-placement") ?? ""
+          ),
+          clearsNav: nav ? b.top >= nav.bottom - 1 : true,
+          noPortraitOverlap,
+          inViewport:
+            b.left >= 0 && b.right <= window.innerWidth && b.bottom <= window.innerHeight,
+        };
+      })
+    )
+    .toEqual({
+      validPlacement: true,
+      clearsNav: true,
+      noPortraitOverlap: true,
+      inViewport: true,
+    });
 
   await button.click({ clickCount: 3 });
   expect(context.pages()).toHaveLength(2);

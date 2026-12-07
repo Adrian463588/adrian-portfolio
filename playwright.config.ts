@@ -1,5 +1,22 @@
 import { defineConfig, devices } from "@playwright/test";
 
+function ensureLoopbackNoProxy(): void {
+  const existing = (process.env.NO_PROXY ?? process.env.no_proxy ?? "")
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+  for (const host of ["127.0.0.1", "localhost"]) {
+    if (!existing.includes(host)) {
+      existing.push(host);
+    }
+  }
+  const merged = existing.join(",");
+  process.env.NO_PROXY = merged;
+  process.env.no_proxy = merged;
+}
+
+ensureLoopbackNoProxy();
+
 export default defineConfig({
   testDir: "./tests/e2e",
   timeout: 30_000,

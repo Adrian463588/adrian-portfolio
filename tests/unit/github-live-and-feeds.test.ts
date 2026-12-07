@@ -1,13 +1,25 @@
 import { describe, expect, it, vi } from "vitest";
-import { serializeJsonLd, buildProjectsCollectionJsonLd, buildProjectDetailJsonLd, ENTITY_IDS } from "@/lib/seo";
-import { buildResourceDetailJsonLd, buildResourcesHubJsonLd, getPublishedResources, getResourceBySlug } from "@/lib/seo-resources";
+import {
+  buildHomeJsonLd,
+  buildProjectsCollectionJsonLd,
+  buildProjectDetailJsonLd,
+  ENTITY_IDS,
+  serializeJsonLd,
+} from "@/lib/seo";
+import {
+  buildResourceDetailJsonLd,
+  buildResourcesHubJsonLd,
+  getPublishedResources,
+  getResourceBySlug,
+} from "@/lib/seo-resources";
+import { certifications } from "@/data/certifications";
+import { SEO_RESOURCES } from "@/data/seo/resources";
 import { projects } from "@/data/projects";
 import { getProjectActions } from "@/lib/projects";
-// Expected new modules in Sprint 13
 import { createGitHubCatalogLoader } from "@/lib/github-live";
 import { buildProjectsJsonFeed, buildResourcesJsonFeed } from "@/lib/feeds";
 
-describe("TDD RED: live GitHub repo sync, ETag cache, fallback & normalized JSON feeds", () => {
+describe("live GitHub repo sync, ETag cache, fallback, JSON-LD @graph & normalized JSON feeds", () => {
   it("fetches live repos, reconciles with overrides, reuses 304 ETag cache, and falls back safely on error", async () => {
     let nowMs = 1_700_000_000_000;
     let callCount = 0;
@@ -126,29 +138,79 @@ describe("TDD RED: live GitHub repo sync, ETag cache, fallback & normalized JSON
   });
 
   it("enriches JSON-LD @graph with ItemList, #person/#website nodes, mainEntityOfPage, and XSS-safe script escaping", () => {
+    const assertIdentityNodes = (graph: Array<Record<string, unknown>>) => {
+      const websiteNode = graph.find((n) => n["@id"] === ENTITY_IDS.website);
+      const personNode = graph.find((n) => n["@id"] === ENTITY_IDS.person);
+      expect(websiteNode?.["@type"]).toBe("WebSite");
+      expect(personNode?.["@type"]).toBe("Person");
+    };
+
+    const homeLd = buildHomeJsonLd(projects, certifications);
+    assertIdentityNodes(homeLd["@graph"] as Array<Record<string, unknown>>);
+
     const colLd = buildProjectsCollectionJsonLd(projects);
-    const colStr = JSON.stringify(colLd);
-    expect(colStr).toContain('"@type":"ItemList"');
-    expect(colStr).toContain('"@type":"SoftwareSourceCode"');
-    expect(colStr).toContain(`"@id":"${ENTITY_IDS.person}"`);
-    expect(colStr).toContain(`"@id":"${ENTITY_IDS.website}"`);
+    const colGraph = colLd["@graph"] as Array<Record<string, unknown>>;
+    assertIdentityNodes(colGraph);
+    const colList = (colGraph[0].mainEntity as {
+      "@type": string;
+      numberOfItems: number;
+      itemListElement: Array<{ position: number; item: Record<string, unknown> }>;
+    });
+    expect(colList["@type"]).toBe("ItemList");
+    expect(colList.numberOfItems).toBe(projects.length);
+    expect(colList.itemListElement.length).toBe(projects.length);
+    expect(colList.itemListElement.every((el, idx) => el.position === idx + 1)).toBe(true);
+    expect(JSON.stringify(colLd)).toContain('"@type":"SoftwareSourceCode"');
 
     const detailLd = buildProjectDetailJsonLd(projects[0]);
-    expect(JSON.stringify(detailLd)).toContain(`"@id":"${ENTITY_IDS.person}"`);
+    const detailGraph = detailLd["@graph"] as Array<Record<string, unknown>>;
+    assertIdentityNodes(detailGraph);
+    const detailPrimary = detailGraph[0];
+    expect(detailPrimary["@type"]).toBe("SoftwareSourceCode");
+    expect(detailPrimary.codeRepository).toBeTruthy();
+    expect(detailPrimary.programmingLanguage).toBeTruthy();
+    expect(detailPrimary.author).toEqual({ "@id": ENTITY_IDS.person });
+    expect(detailPrimary.dateModified).toBeTruthy();
+    expect(detailPrimary.mainEntityOfPage).toEqual({
+      "@type": "WebPage",
+      "@id": `https://adriansyahabidin.vercel.app/projects/${projects[0].slug}/`,
+    });
 
     const resHubLd = buildResourcesHubJsonLd();
-    expect(JSON.stringify(resHubLd)).toContain(`"@id":"${ENTITY_IDS.person}"`);
-    expect(JSON.stringify(resHubLd)).toContain('"@type":"ItemList"');
-
-    const guide = getResourceBySlug("coffee-brew-ratio-extraction-calculator")!;
-    const resDetail = buildResourceDetailJsonLd(guide);
-    const primary = (resDetail["@graph"] as Array<Record<string, unknown>>)[0];
-    expect(primary.datePublished).toBeTruthy();
-    expect(primary.dateModified).toBeTruthy();
-    expect(primary.mainEntityOfPage).toEqual({
-      "@type": "WebPage",
-      "@id": "https://adriansyahabidin.vercel.app/resources/coffee-brew-ratio-extraction-calculator/",
+    const resHubGraph = resHubLd["@graph"] as Array<Record<string, unknown>>;
+    assertIdentityNodes(resHubGraph);
+    const resList = (resHubGraph[0].mainEntity as {
+      "@type": string;
+      numberOfItems: number;
+      itemListElement: Array<{ position: number }>;
     });
+    expect(resList["@type"]).toBe("ItemList");
+    expect(resList.numberOfItems).toBe(resList.itemListElement.length);
+    expect(resList.itemListElement.every((el, idx) => el.position === idx + 1)).toBe(true);
+
+    for (const slug of [
+      "coffee-brew-ratio-extraction-calculator",
+      "local-rag-on-device-android-architecture",
+    ]) {
+      const entry = getResourceBySlug(slug)!;
+      const resDetail = buildResourceDetailJsonLd(entry);
+      const resGraph = resDetail["@graph"] as Array<Record<string, unknown>>;
+      assertIdentityNodes(resGraph);
+      const primary = resGraph[0];
+      expect(primary["@type"]).toBe(entry.kind === "tool" ? "WebApplication" : "TechArticle");
+      expect(primary.headline).toBe(entry.title);
+      expect(primary.datePublished).toBeTruthy();
+      expect(primary.dateModified).toBeTruthy();
+      expect(primary.author).toEqual({ "@id": ENTITY_IDS.person });
+      expect(primary.publisher).toEqual({ "@id": ENTITY_IDS.person });
+      expect(primary.mainEntityOfPage).toEqual({
+        "@type": "WebPage",
+        "@id": `https://adriansyahabidin.vercel.app/resources/${slug}/`,
+      });
+      if (entry.faq.length > 0) {
+        expect(resGraph.some((node) => node["@type"] === "FAQPage")).toBe(true);
+      }
+    }
 
     const escaped = serializeJsonLd({ danger: "</script><script>alert(1)</script>" });
     expect(escaped).not.toContain("</script>");
@@ -167,8 +229,20 @@ describe("TDD RED: live GitHub repo sync, ETag cache, fallback & normalized JSON
     expect(JSON.stringify(projectsFeed)).not.toMatch(/GITHUB_TOKEN|gsk_|AIzaSy/i);
 
     const published = getPublishedResources();
-    const resourcesFeed = buildResourcesJsonFeed(published);
+    const publishedSlugs = published.map((r) => r.slug);
+    for (const gatedSlug of [
+      "adzan-plus-vs-al-azan-offline-prayer",
+      "parfum-creator-vs-perfumers-world-comparison",
+    ]) {
+      expect(publishedSlugs).not.toContain(gatedSlug);
+    }
+
+    // Even when passed unfiltered catalog entries, feed builder enforces published + indexable filter
+    const resourcesFeed = buildResourcesJsonFeed(SEO_RESOURCES);
     expect(resourcesFeed.count).toBe(published.length);
     expect(resourcesFeed.resources.every((r) => r.status === "published" && r.indexable)).toBe(true);
+    const feedSlugs = resourcesFeed.resources.map((r) => r.slug);
+    expect(feedSlugs).not.toContain("adzan-plus-vs-al-azan-offline-prayer");
+    expect(feedSlugs).not.toContain("parfum-creator-vs-perfumers-world-comparison");
   });
 });

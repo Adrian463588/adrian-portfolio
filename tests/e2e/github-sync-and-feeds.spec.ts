@@ -115,6 +115,19 @@ test.describe("GitHub live sync, enriched SEO resources, JSON-LD @graph & normal
           r.status === "published" && r.indexable === true
       )
     ).toBe(true);
+
+    const sitemapXml = await (await request.get("/sitemap.xml")).text();
+    for (const gatedSlug of [
+      "adzan-plus-vs-al-azan-offline-prayer",
+      "parfum-creator-vs-perfumers-world-comparison",
+    ]) {
+      expect(resourcesFeed.resources.some((r: { slug: string }) => r.slug === gatedSlug)).toBe(
+        false
+      );
+      expect(sitemapXml).not.toContain(gatedSlug);
+      const gatedRes = await request.get(`/resources/${gatedSlug}/`);
+      expect(gatedRes.status()).toBe(404);
+    }
   });
 
   for (const width of [320, 768, 1440]) {
