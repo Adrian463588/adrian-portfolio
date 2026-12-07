@@ -33,4 +33,10 @@
 - [x] Expand unit & E2E verification for Schema.org `@graph` node types, `/api/projects.json` (`76`), `/api/resources.json` (`10`), and HTTP `404` / feed / sitemap exclusion of gated drafts.
 - [x] Document local TLS/proxy workarounds in `README.md`, `CHANGELOG.md`, and `docs/seo/SKILLS_LOCK.md`.
 - [x] Run full pipeline (`knowledge:build`, `knowledge:validate`, `validate:assets`, `lint`, `typecheck`, `test`: 18 files / 89 tests, `next build`: 96/96 routes, `seo:validate`, `seo:report`: 89 pages / 1891 links, `interactive-avatar.spec.ts --repeat-each=10`: 10/10, full `playwright test --workers=1`: 74/74, `check:secrets`) with 0 failures.
-- [ ] Commit, push `fix/stabilize-github-sync`, open PR (via `gh` or GitHub web UI), merge cleanly to `main`, and verify live Vercel production routes & JSON feeds.
+- [x] Commit, push `fix/stabilize-github-sync` (`a9de01b`, `d8bce75`), merge cleanly into `main` (`4453775`), and verify live Vercel production deployment.
+
+## 7. GitHub Repo Banners, Clean Projects UI & Resources Product SEO Showcase (`feat/project-banners-and-resources-seo`)
+- [x] Fetch and convert 7 official GitHub repository banners (`market-plus`, `genomeplus`, `financeplus-indonesia`, `ShieldPlus`, `RemotePlus`, `PPTController`, `TabSign`) to `.webp` under `public/projects/` and wire into `src/data/project-overrides.ts` + wide-banner `object-contain` handling in `ProjectCard.tsx`.
+- [x] Remove `Synced GitHub ...` / `Snapshot fallback ...` telemetry jargon from `ProjectExplorer.tsx` and `src/app/projects/page.tsx` while keeping silent ISR `revalidate = 3600`.
+- [x] Reorder `TOPIC_CLUSTERS` so `local-first-workstations` and `offline-first-android` lead `/resources/`, add 5 flagship product SEO guides (`publishedCount: 15`, `gatedCount: 2`), add topic jump nav and landscape banner previews in `src/app/resources/page.tsx`, and wire banner JSON-LD `image` in `seo-resources.ts`.
+- [x] Run full verification gate (`knowledge:build`, `knowledge:validate`, `validate:assets`: 58 assets, `lint`, `typecheck`, `test`: 18 files / 89 tests, `next build`: 101/101 routes, `seo:validate`, `seo:report`: 94 pages / 2019 links, `playwright test --workers=1`: 76/76, `check:secrets`), visually inspect screenshots (`private/evidence/sprint-14/`), commit, merge into `main`, and verify live production.

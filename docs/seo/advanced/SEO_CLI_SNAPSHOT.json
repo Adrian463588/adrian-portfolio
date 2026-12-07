@@ -1,12 +1,26 @@
 {
-  "generatedAt": "2026-12-07T13:07:56.240Z",
+  "generatedAt": "2026-12-07T15:48:04.270Z",
   "validation": {
     "valid": true,
     "errors": [],
-    "publishedCount": 10,
+    "publishedCount": 15,
     "gatedCount": 2
   },
   "keywords": [
+    {
+      "clusterId": "local-first-workstations",
+      "name": "Local-First Workstations & Open-Source Software",
+      "keywords": 6,
+      "published": 6,
+      "gated": 0
+    },
+    {
+      "clusterId": "offline-first-android",
+      "name": "Offline-First Android Apps & Local AI Tools",
+      "keywords": 4,
+      "published": 3,
+      "gated": 1
+    },
     {
       "clusterId": "qa-devops-automation",
       "name": "QA Test Automation & Multi-Framework Engineering",
@@ -19,20 +33,6 @@
       "name": "On-Device PPG Biosignal ML & Wear OS Architecture",
       "keywords": 1,
       "published": 1,
-      "gated": 0
-    },
-    {
-      "clusterId": "offline-first-android",
-      "name": "Offline-First Android & Local RAG Architecture",
-      "keywords": 3,
-      "published": 2,
-      "gated": 1
-    },
-    {
-      "clusterId": "local-first-workstations",
-      "name": "Local-First Rust, Tauri & Cross-Platform Workstations",
-      "keywords": 2,
-      "published": 2,
       "gated": 0
     },
     {
@@ -52,14 +52,14 @@
   ],
   "audit": {
     "ready": true,
-    "pageCount": 89,
-    "jsonLdChecked": 89,
-    "sitemapUrls": 89,
+    "pageCount": 94,
+    "jsonLdChecked": 94,
+    "sitemapUrls": 94,
     "errors": []
   },
   "links": {
     "valid": true,
-    "checkedLinks": 1891,
+    "checkedLinks": 2017,
     "errors": []
   }
 }

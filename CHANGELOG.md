@@ -2,6 +2,18 @@
 
 All notable changes to `adrian-portfolio` are documented in this file.
 
+## [2026-12-07] — Official GitHub Repo Banners, Clean `/projects/` UI & Enriched `/resources/` Showcase
+
+### Added
+- **Official Repository Banners (`public/projects/*.webp`, `src/data/project-overrides.ts`):** Added optimized WebP banners converted directly from first-party GitHub README assets for `Market Plus` (`1280x640`), `GenomePlus` (`1280x640`), `FinancePlus Indonesia` (`1280x714`), `ShieldPlus` (`1376x768`), `RemotePlus` (`1376x768`), `PPTController` (`1376x768`), and `TabSign` (`1376x768`).
+- **Flagship Product SEO Guides (`src/data/seo/resources.ts`, `src/data/seo/keyword-map.ts`):** Added five search-optimized product pages (`market-plus-offline-multi-asset-research-workstation`, `genomeplus-offline-windows-bioinformatics-workbench`, `shield-plus-local-first-windows-security-companion`, `financeplus-indonesia-offline-double-entry-accounting`, `remote-plus-offline-android-ir-remote-tuya-lan-hub`), bringing total published resources from `10` to `15`.
+- **Resources Hub Navigation & Previews (`src/app/resources/page.tsx`, `src/lib/seo-resources.ts`):** Promoted `local-first-workstations` and `offline-first-android` to the top of `/resources/`, added accessible topic jump links, rendered landscape repository banners cleanly on resource cards, and wired project banners into `TechArticle` JSON-LD `image` properties.
+
+### Removed / Changed
+- **Clean Projects Count Bar (`src/components/projects/ProjectExplorer.tsx`, `src/app/projects/page.tsx`, `ProjectCard.tsx`):** Removed the visible `Synced GitHub ...` / `Snapshot fallback ...` status text while keeping silent server-side ISR `revalidate = 3600` GitHub synchronization and `/api/projects.json`, and updated `ProjectCard` to render wide landscape banners with `object-contain` without edge cropping.
+
+---
+
 ## [2026-12-07] — Portfolio Projects Synchronization, Resources SEO Enrichment & JSON-LD Layer
 
 ### Added

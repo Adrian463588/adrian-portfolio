@@ -30,7 +30,7 @@ describe("V10 Advanced SEO catalog validation & anti-spam gate", () => {
     });
     expect(summary.issues).toEqual([]);
     expect(summary.valid).toBe(true);
-    expect(summary.publishedCount).toBe(10);
+    expect(summary.publishedCount).toBe(15);
     expect(summary.gatedCount).toBe(2);
   });
 
@@ -58,6 +58,15 @@ describe("V10 Advanced SEO catalog validation & anti-spam gate", () => {
     expect(urls).toContain(
       "https://adriansyahabidin.vercel.app/resources/offline-first-engineering-glossary/"
     );
+    for (const productSlug of [
+      "market-plus-offline-multi-asset-research-workstation",
+      "genomeplus-offline-windows-bioinformatics-workbench",
+      "shield-plus-local-first-windows-security-companion",
+      "financeplus-indonesia-offline-double-entry-accounting",
+      "remote-plus-offline-android-ir-remote-tuya-lan-hub",
+    ]) {
+      expect(urls).toContain(`https://adriansyahabidin.vercel.app/resources/${productSlug}/`);
+    }
     expect(TOPIC_CLUSTERS.some((c) => c.id === "local-first-workstations")).toBe(true);
     expect(urls.some((u) => u.includes("adzan-plus-vs-al-azan-offline-prayer"))).toBe(false);
     expect(urls.some((u) => u.includes("parfum-creator-vs-perfumers-world-comparison"))).toBe(false);
@@ -74,7 +83,30 @@ describe("V10 Advanced SEO catalog validation & anti-spam gate", () => {
 
     const marketLinks = getResourcesForProject("market-plus");
     expect(
+      marketLinks.some((r) => r.slug === "market-plus-offline-multi-asset-research-workstation")
+    ).toBe(true);
+    expect(
       marketLinks.some((r) => r.slug === "rust-tauri-kmp-offline-workstation-architecture")
+    ).toBe(true);
+    expect(
+      getResourcesForProject("genomeplus").some(
+        (r) => r.slug === "genomeplus-offline-windows-bioinformatics-workbench"
+      )
+    ).toBe(true);
+    expect(
+      getResourcesForProject("shield-plus").some(
+        (r) => r.slug === "shield-plus-local-first-windows-security-companion"
+      )
+    ).toBe(true);
+    expect(
+      getResourcesForProject("financeplus-indonesia").some(
+        (r) => r.slug === "financeplus-indonesia-offline-double-entry-accounting"
+      )
+    ).toBe(true);
+    expect(
+      getResourcesForProject("remote-plus").some(
+        (r) => r.slug === "remote-plus-offline-android-ir-remote-tuya-lan-hub"
+      )
     ).toBe(true);
 
     const chatBuddyLinks = getResourcesForProject("chat-buddy");

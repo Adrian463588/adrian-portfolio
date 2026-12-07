@@ -825,6 +825,321 @@ export const SEO_RESOURCES: SeoResourceEntry[] = [
       "https://github.com/Adrian463588/AutomatePlus",
     ],
   },
+  {
+    slug: "market-plus-offline-multi-asset-research-workstation",
+    title: "Market Plus: Offline Multi-Asset Market Intelligence & Backtesting Workstation",
+    seoTitle: "Market Plus: Offline Multi-Asset Research & Backtesting",
+    metaDescription:
+      "Market Plus v2.5.0 combines a shared Rust engine, SQLite WAL storage, Tauri v2 charts, and Android KMP UI for local-first IDX & crypto analysis.",
+    kind: "guide",
+    clusterId: "local-first-workstations",
+    status: "published",
+    indexable: true,
+    publishedAt: "2026-12-07T00:00:00Z",
+    reviewedAt: "2026-12-07T00:00:00Z",
+    readingTimeMinutes: 6,
+    directAnswer:
+      "Market Plus (v2.5.0) unifies multi-asset charting, order-flow inspection, walk-forward backtesting, and an append-only recommendation ledger across Windows (Tauri 2 + React + TradingView Lightweight Charts) and Android (Kotlin Multiplatform + Jetpack Compose) atop a shared Rust core and SQLite WAL database without brokerage custody or order execution.",
+    disclosure:
+      "First-party product and architecture overview derived directly from the verified Market Plus repository (v2.5.0) on GitHub.",
+    sections: [
+      {
+        id: "market-plus-workstation-overview",
+        heading: "1. Unified Charting, Walk-Forward Testing & Immutable Track Record",
+        paragraphs: [
+          "Retail equity and crypto researchers frequently scatter watchlists, indicator scripts, delayed price feeds, and setup logs across separate tools where lookahead leakage or post-hoc screenshot edits distort strategy evaluation. Market Plus consolidates charting, fundamental multiples, broker concentration reads, and logged setups inside a single offline-capable local SQLite WAL workspace.",
+          "One shared Rust analytical crate drives both the Windows desktop application and the Android KMP client through UniFFI bindings so technical indicators, risk calculations, and temporal backtest guards behave identically across desktop and phone.",
+        ],
+        bullets: [
+          "Causal evaluation discipline: point-in-time SQL queries (available_ts <= decision_ts) prevent future bar revisions from leaking into historical signals.",
+          "Honest data states: unavailable metrics display explicit N/A labels (for example, Spread N/A on public M5 bars) with feed freshness timestamps, and optional AI summaries abstain when supporting evidence is missing.",
+          "Append-only recommendation_log table tracks logged setups against subsequent bars rather than editable screenshots.",
+        ],
+      },
+      {
+        id: "market-plus-execution-guardrail",
+        heading: "2. Strict Read-Only Security & API Permission Boundaries",
+        paragraphs: [
+          "Market Plus never executes orders, connects to funded execution accounts, or holds custody of assets. Its credential validator programmatically rejects API keys that carry trade, withdrawal, or transfer permissions so market research stays cleanly isolated from exchange execution keys.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Which platforms does Market Plus v2.5.0 support?",
+        answer:
+          "Windows desktop builds run on Tauri 2 + React with TradingView Lightweight Charts, while Android builds (versionCode 250 in v2.5.0) pair Kotlin Multiplatform and Jetpack Compose over UniFFI bindings to the shared Rust engine.",
+      },
+      {
+        question: "Can Market Plus place live trades or transfer funds?",
+        answer:
+          "No. Market Plus is strictly a local-first research and journaling workstation and automatically rejects API credentials with trade, withdrawal, or transfer scopes.",
+      },
+    ],
+    relatedProjectSlugs: ["market-plus", "ledger-scope", "financeplus-indonesia"],
+    relatedResourceSlugs: [
+      "rust-tauri-kmp-offline-workstation-architecture",
+      "financeplus-indonesia-offline-double-entry-accounting",
+      "offline-first-engineering-glossary",
+    ],
+    competitorIds: [],
+    sources: [
+      "https://github.com/Adrian463588/market-plus",
+      "https://github.com/Adrian463588/market-plus/releases/tag/v2.5.0",
+    ],
+  },
+  {
+    slug: "genomeplus-offline-windows-bioinformatics-workbench",
+    title: "GenomePlus: Offline Windows Bioinformatics & Quantitative Breeding Workbench",
+    seoTitle: "GenomePlus: Offline Windows Bioinformatics & Breeding",
+    metaDescription:
+      "GenomePlus v0.2.1 runs sequencing QC, variant inspection, sparse single-cell exploration, and GRM/GBLUP math offline on Windows via Rust and Tauri v2.",
+    kind: "guide",
+    clusterId: "local-first-workstations",
+    status: "published",
+    indexable: true,
+    publishedAt: "2026-12-07T00:00:00Z",
+    reviewedAt: "2026-12-07T00:00:00Z",
+    readingTimeMinutes: 6,
+    directAnswer:
+      "GenomePlus (v0.2.1) keeps sequencing quality control, chromosome/variant browsing, sparse single-cell count exploration, and Genomic Relationship Matrix (GRM / GBLUP) quantitative breeding computations on a single Windows x64 workstation powered by Rust Edition 2024, Tauri v2, SeaORM, SQLite WAL + FTS5, and React 19.",
+    disclosure:
+      "Research software summary verified directly from the GenomePlus repository and v0.2.1 release artifacts on GitHub. Research use only — not a medical device.",
+    sections: [
+      {
+        id: "genomeplus-local-compute",
+        heading: "1. Local-First Sequencing QC & Quantitative Genetics Without Cloud Uploads",
+        paragraphs: [
+          "Working with raw FASTQ sequence files, pedigree tables, and variant catalogs often pushes research groups either toward uploading sensitive datasets to remote portals or juggling brittle shell scripts across mismatched toolchains. GenomePlus keeps both checksummed inputs and downstream analyses inside one local SQLite WAL and FTS5 workspace.",
+          "Students learning genomics and breeding researchers can inspect offline demo workspaces, examine indexed tracks in the Genome Browser, verify taxonomic and ploidy checks in Precision Breeding, and review side-by-side bilingual (English and Indonesian) methodology notes.",
+        ],
+        bullets: [
+          "Core stack: Rust (Edition 2024), Tauri v2 desktop runtime, SeaORM over SQLite WAL + FTS5, and React 19 + TypeScript UI.",
+          "Isolated local integrations: optional Ollama, PyDESeq2, anndata/h5py, and WSL2 alignment or calling tools remain isolated on the same workstation.",
+          "Release verification: binary installers ship with SHA256SUMS.txt checksums for independent verification.",
+        ],
+      },
+      {
+        id: "genomeplus-research-boundary",
+        heading: "2. Research-Only Boundaries & Non-Clinical Positioning",
+        paragraphs: [
+          "GenomePlus explicitly restricts all genomic breeding value outputs and variant views to educational and quantitative research exploration. The interface never performs clinical diagnosis, medical treatment guidance, or automated mate prescription.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does GenomePlus send sequencing files or pedigree records to external servers?",
+        answer:
+          "No. All core QC, Genome Browser indexing, single-cell exploration, and GRM/GBLUP calculations run locally inside the Windows workstation SQLite database; optional external runtimes like Ollama or WSL2 tools also execute locally.",
+      },
+      {
+        question: "Is GenomePlus intended for clinical or medical diagnosis?",
+        answer:
+          "No. GenomePlus is strictly a research and educational workbench and is explicitly documented as not a medical device.",
+      },
+    ],
+    relatedProjectSlugs: ["genomeplus", "biosignal-stress-pipeline", "market-plus"],
+    relatedResourceSlugs: [
+      "rust-tauri-kmp-offline-workstation-architecture",
+      "offline-first-engineering-glossary",
+      "ppg-watch-stress-detection-android-architecture",
+    ],
+    competitorIds: [],
+    sources: [
+      "https://github.com/Adrian463588/genomeplus",
+      "https://github.com/Adrian463588/genomeplus/releases/tag/v0.2.1",
+    ],
+  },
+  {
+    slug: "shield-plus-local-first-windows-security-companion",
+    title: "ShieldPlus: Open-Source Local-First Windows Endpoint Security Companion",
+    seoTitle: "ShieldPlus: Local-First Windows 10/11 Security Companion",
+    metaDescription:
+      "ShieldPlus is an open-source GPL-3.0 Windows 10/11 security companion built with Rust, Tauri v2, and React to work alongside Microsoft Defender.",
+    kind: "guide",
+    clusterId: "local-first-workstations",
+    status: "published",
+    indexable: true,
+    publishedAt: "2026-12-07T00:00:00Z",
+    reviewedAt: "2026-12-07T00:00:00Z",
+    readingTimeMinutes: 5,
+    directAnswer:
+      "ShieldPlus (GPL-3.0-or-later) is an open-source Windows 10/11 x64 security suite built with Rust, Tauri v2, and React that runs alongside Microsoft Defender and Windows Firewall for local file inspection, canary alerts, feed freshness checks, and background service controls without accounts, VPN bundles, or mandatory cloud uploads.",
+    disclosure:
+      "Technical overview verified from the public ShieldPlus GitHub repository and Revision 21 acceptance notes. Experimental alpha release.",
+    sections: [
+      {
+        id: "shieldplus-architecture",
+        heading: "1. Running Alongside Microsoft Defender Without Telemetry or Cloud Lock-In",
+        paragraphs: [
+          "Consumer antivirus suites commonly inject subscription upsells, telemetry collectors, and kernel conflicts that disable built-in operating system protections. ShieldPlus takes a companion architecture instead: Rust handles local scan engines, canary alerts, feed expiration validation, and Windows service lifecycle checks while Microsoft Defender and Windows Firewall stay active.",
+          "Prebuilt Windows 10/11 x64 packages are distributed both as an NSIS installer (.exe) and a no-install portable archive (.zip) backed by GitHub Actions Foundation CI.",
+        ],
+        bullets: [
+          "Zero account login, zero bundled VPN promotions, and zero mandatory cloud file submission.",
+          "Active v0.1.0-alpha.8 candidate work focuses on scan engine inspection, safer canary alerts, feed expiration validation, and upgrade safety checks while background services run.",
+          "Transparent source licensing under GPL-3.0-or-later lets engineers inspect every native Windows inspection routine.",
+        ],
+      },
+      {
+        id: "shieldplus-alpha-scope",
+        heading: "2. Experimental Alpha Expectations & Responsible Positioning",
+        paragraphs: [
+          "ShieldPlus is openly labeled an alpha security companion (`v0.1.0-alpha.7` public binary, `0.1.0-alpha.8` candidate in progress) meant to audit endpoint state and local artifacts alongside Windows native defenses rather than replace enterprise EDR agents.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does ShieldPlus disable Microsoft Defender?",
+        answer:
+          "No. ShieldPlus is designed specifically to run alongside Microsoft Defender and Windows Firewall rather than overriding native Windows security controls.",
+      },
+      {
+        question: "Is ShieldPlus open-source and free of user accounts?",
+        answer:
+          "Yes. It is licensed under GPL-3.0-or-later and runs locally on Windows 10/11 x64 with no mandatory cloud uploads or user registration.",
+      },
+    ],
+    relatedProjectSlugs: ["shield-plus", "automate-plus", "signal-booster"],
+    relatedResourceSlugs: [
+      "rust-tauri-kmp-offline-workstation-architecture",
+      "automate-plus-vs-selenium-ide-katalon",
+      "offline-first-engineering-glossary",
+    ],
+    competitorIds: [],
+    sources: [
+      "https://github.com/Adrian463588/ShieldPlus",
+      "https://github.com/Adrian463588/ShieldPlus/releases/tag/v0.1.0-alpha.7",
+    ],
+  },
+  {
+    slug: "financeplus-indonesia-offline-double-entry-accounting",
+    title: "FinancePlus Indonesia: Offline Double-Entry Accounting for Windows & Android",
+    seoTitle: "FinancePlus Indonesia: Offline Double-Entry Accounting",
+    metaDescription:
+      "FinancePlus Indonesia v0.3.0 provides offline double-entry bookkeeping, budgets, and local OCR for Windows and Android using Rust, UniFFI, and SQLite.",
+    kind: "guide",
+    clusterId: "local-first-workstations",
+    status: "published",
+    indexable: true,
+    publishedAt: "2026-12-07T00:00:00Z",
+    reviewedAt: "2026-12-07T00:00:00Z",
+    readingTimeMinutes: 5,
+    directAnswer:
+      "FinancePlus Indonesia (v0.3.0) delivers offline double-entry bookkeeping—tracking income, expenses, budgets, receivables/payables, local receipt OCR, and financial statements—using a shared Rust accounting engine compiled for Windows desktop and Android via UniFFI and SQLite with zero cloud accounts or subscriptions.",
+    disclosure:
+      "First-party product guide verified against the public FinancePlus Indonesia repository and v0.3.0 releases (.exe, portable .zip, and Android .apk).",
+    sections: [
+      {
+        id: "financeplus-accounting-core",
+        heading: "1. Shared Double-Entry Ledger Across Windows Desktop and Android",
+        paragraphs: [
+          "Small businesses and households tracking cash flow in Indonesian Rupiah frequently switch between mobile entry on the go and larger spreadsheet reviews on desktop, often forced onto SaaS accounting subscriptions that lock financial history behind cloud logins.",
+          "FinancePlus Indonesia implements strict double-entry journal invariants inside a shared Rust crate so balanced debits, credits, budgets, and payables/receivables follow identical rules in both Windows desktop and Android Material 3 builds.",
+        ],
+        bullets: [
+          "Aligned v0.3.0 release deliverables: Windows 10/11 64-bit setup installer (.exe, includes Mode Contoh sample workspace), portable Windows ZIP, and Android 8.0+ APK (arm64-v8a / x86_64).",
+          "Local storage privacy: accounting journals and on-device receipt OCR records remain inside SQLite on user devices with zero mandatory network sync.",
+          "Shared Rust-to-Kotlin UniFFI bridge keeps financial statement computation deterministic between platforms.",
+        ],
+      },
+      {
+        id: "financeplus-example-mode",
+        heading: "2. Built-In Sample Workspace (Mode Contoh) for Safe Evaluation",
+        paragraphs: [
+          "Users evaluating double-entry bookkeeping workflows can launch the dedicated Mode Contoh shortcut included in the Windows installer to explore ledgers, budget thresholds, and report views on sample data before entering real business transactions.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does FinancePlus Indonesia require an account or monthly subscription?",
+        answer:
+          "No. FinancePlus Indonesia runs offline on Windows and Android with local SQLite storage and no cloud accounts or recurring subscription tiers.",
+      },
+      {
+        question: "How does Android share logic with the Windows desktop build?",
+        answer:
+          "The double-entry accounting logic lives in a shared Rust core exposed to Android Jetpack Compose through UniFFI bindings, ensuring matching ledger behavior on both platforms.",
+      },
+    ],
+    relatedProjectSlugs: ["financeplus-indonesia", "market-plus", "ledger-scope"],
+    relatedResourceSlugs: [
+      "rust-tauri-kmp-offline-workstation-architecture",
+      "market-plus-offline-multi-asset-research-workstation",
+      "offline-first-engineering-glossary",
+    ],
+    competitorIds: [],
+    sources: [
+      "https://github.com/Adrian463588/financeplus-indonesia",
+      "https://github.com/Adrian463588/financeplus-indonesia/releases/tag/v0.3.0",
+    ],
+  },
+  {
+    slug: "remote-plus-offline-android-ir-remote-tuya-lan-hub",
+    title: "RemotePlus: Offline Android Universal IR Remote, Tuya LAN Hub & Local AI",
+    seoTitle: "RemotePlus: Offline Android IR Remote & Tuya LAN Hub",
+    metaDescription:
+      "RemotePlus pairs 12,124 offline infrared profiles, 20 stateful AC engines, 9,097 local Tuya LAN schemas, and bilingual EN/ID parsing on Android.",
+    kind: "guide",
+    clusterId: "offline-first-android",
+    status: "published",
+    indexable: true,
+    publishedAt: "2026-12-07T00:00:00Z",
+    reviewedAt: "2026-12-07T00:00:00Z",
+    readingTimeMinutes: 6,
+    directAnswer:
+      "RemotePlus combines a native Rust signal engine and Jetpack Compose Material UI on Android 8.0+ (16 KB page-size ready) to control TVs via 12,124 offline infrared profiles, air conditioners via 20 stateful AC engines, and 9,097 Wi-Fi LAN smart-home device schemas with bilingual Indonesian/English command parsing and optional on-device Gemma 4 E2B IT.",
+    disclosure:
+      "First-party engineering breakdown verified against the public RemotePlus GitHub repository (GPL-3.0).",
+    sections: [
+      {
+        id: "remote-plus-ir-and-lan",
+        heading: "1. Offline Infrared Transmission, Stateful AC Engines & Local Tuya LAN",
+        paragraphs: [
+          "Most smart remote and home-automation apps either fill screens with ads or stop working whenever cloud relays drop. RemotePlus embeds 12,124 infrared device profiles alongside 20 stateful AC protocol engines—including LG Energy Control modes (`80%`, `60%`, `40%`, `OFF`), Quiet, and legacy `e-Saver`—directly in local app storage.",
+          "For Wi-Fi smart plugs, color bulbs, curtains, switches, and power meters, RemotePlus communicates directly across local LAN subnets using 9,097 community device schemas with live Watt and kWh monitoring and zero external cloud accounts.",
+        ],
+        bullets: [
+          "Native Rust core + Jetpack Compose Clean Crayon interface tested for Android 8.0+ (API 26–36) including 16 KB ELF alignment.",
+          "Bilingual Indonesian and English deterministic command parser handles high-frequency actions (such as 'nyalakan ac lg' or 'turunkan suhu ac') with zero LLM warm-up delay.",
+          "Optional local Gemma 4 E2B IT runtime via LiteRT-LM or localhost endpoint supports open-ended natural control phrases.",
+        ],
+      },
+      {
+        id: "remote-plus-reliability",
+        heading: "2. Separating Deterministic Commands from Optional On-Device LLM Routing",
+        paragraphs: [
+          "Routing routine appliance toggles through fast rule-based parsing avoids waking an on-device language model for everyday button equivalents, reserving optional Gemma 4 inference strictly for conversational or scheduled requests.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does RemotePlus require cloud smart-home servers or user logins?",
+        answer:
+          "No. Infrared blasting works completely offline from local device profiles, and Wi-Fi smart-home control runs over local LAN sockets without cloud accounts.",
+      },
+      {
+        question: "Is local LLM setup mandatory before controlling TVs or AC units?",
+        answer:
+          "No. All IR profiles, stateful AC controls, Tuya LAN device panels, and fast deterministic ID/EN voice-text commands operate without downloading Gemma 4.",
+      },
+    ],
+    relatedProjectSlugs: ["remote-plus", "chat-buddy", "notif-plus"],
+    relatedResourceSlugs: [
+      "local-rag-on-device-android-architecture",
+      "rust-tauri-kmp-offline-workstation-architecture",
+      "offline-first-engineering-glossary",
+    ],
+    competitorIds: [],
+    sources: [
+      "https://github.com/Adrian463588/RemotePlus",
+      "https://github.com/Adrian463588/RemotePlus/releases/tag/v0.7.0",
+    ],
+  },
   // Intentionally gated review/draft records proving exclusion from sitemap & static HTML output
   {
     slug: "adzan-plus-vs-al-azan-offline-prayer",
