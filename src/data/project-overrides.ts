@@ -1062,7 +1062,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       "Privacy-respecting local notification logger and media archiver enforcing zero-internet manifest guarantees and automated DevSecOps scanning.",
     category: "Android & Mobile Development",
     secondaryCategories: ["Cybersecurity"],
-    technologies: ["Kotlin", "Jetpack Compose", "Room", "Hilt", "Material 3", "DevSecOps"],
+    technologies: ["Kotlin", "Jetpack Compose", "Room", "SQLCipher", "Hilt", "Material 3", "DevSecOps"],
     hasCiWorkflow: true,
     screenshots: [
       {
@@ -1080,6 +1080,148 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     tier: "catalog",
     featured: false,
     sourceReferences: ["https://github.com/Adrian463588/NotifPlus"],
+  },
+
+  "market-plus": {
+    repoName: "market-plus",
+    id: "market-plus",
+    slug: "market-plus",
+    title: "Market Plus",
+    subtitle: "Local-First Multi-Asset Market Intelligence & Quantitative Research Workstation",
+    summary:
+      "Local-first market intelligence and research journal workstation combining a shared Rust engine, SQLite WAL storage, Tauri 2 desktop charts, and Android KMP Compose screens.",
+    description:
+      "Cross-platform market research workspace across Windows (Tauri 2 + React + TradingView Lightweight Charts) and Android (Kotlin Multiplatform + Jetpack Compose), supporting causal walk-forward strategy backtesting and immutable SQLite recommendation logging without brokerage order execution.",
+    category: "Finance & FinTech",
+    secondaryCategories: ["Desktop & Systems Engineering", "Android & Mobile Development"],
+    technologies: ["Rust", "Tauri 2", "Kotlin Multiplatform", "Jetpack Compose", "SQLite", "UniFFI", "TypeScript"],
+    releaseUrl: "https://github.com/Adrian463588/market-plus/releases/tag/v2.5.0",
+    screenshots: [],
+    personalContribution:
+      "Built the shared Rust analytical engine with point-in-time SQLite WAL storage, UniFFI mobile bindings, Tauri 2 desktop workbench, Android KMP/Compose screens, and API permission guardrails rejecting trade/withdrawal keys.",
+    projectStatus: "released",
+    projectOrigin: "original",
+    tier: "catalog",
+    featured: false,
+    sourceReferences: [
+      "https://github.com/Adrian463588/market-plus",
+      "https://github.com/Adrian463588/market-plus/releases/tag/v2.5.0",
+    ],
+  },
+
+  genomeplus: {
+    repoName: "genomeplus",
+    id: "genomeplus",
+    slug: "genomeplus",
+    title: "GenomePlus",
+    subtitle: "Offline-First Windows Bioinformatics & Predictive Breeding Workbench",
+    summary:
+      "Offline Windows x64 bioinformatics and quantitative breeding workstation built with Rust (Edition 2024), Tauri v2, SeaORM/SQLite FTS5, GRM/GBLUP math, and optional local Ollama integration.",
+    description:
+      "Local research workbench unifying sequencing quality control, variant/chromosome browsing, sparse single-cell exploration, and relationship-matrix GBLUP estimation inside a checksummed SQLite workspace without uploading sequence files to external servers.",
+    category: "Research & Academic Projects",
+    secondaryCategories: ["Desktop & Systems Engineering", "AI & Machine Learning"],
+    technologies: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite FTS5", "SeaORM", "Ollama"],
+    releaseUrl: "https://github.com/Adrian463588/genomeplus/releases/tag/v0.2.1",
+    screenshots: [],
+    personalContribution:
+      "Architected the Rust/Tauri v2 desktop runtime, SeaORM SQLite WAL/FTS5 persistence, GRM/GBLUP quantitative genetics engine, and hidden Windows subprocess lifecycle management.",
+    resultsAndLimitations:
+      "Strictly research use only; not a medical device and never intended for clinical diagnosis or prescriptive treatment decisions.",
+    projectStatus: "released",
+    projectOrigin: "original",
+    tier: "catalog",
+    featured: false,
+    sourceReferences: [
+      "https://github.com/Adrian463588/genomeplus",
+      "https://github.com/Adrian463588/genomeplus/releases/tag/v0.2.1",
+    ],
+  },
+
+  "financeplus-indonesia": {
+    repoName: "financeplus-indonesia",
+    id: "financeplus-indonesia",
+    slug: "financeplus-indonesia",
+    title: "FinancePlus Indonesia",
+    subtitle: "Offline Double-Entry Accounting & Local OCR for Windows and Android",
+    summary:
+      "Offline Indonesian personal and small-business double-entry accounting app pairing a shared Rust core via UniFFI with Windows Iced/desktop and Android Jetpack Compose UIs.",
+    description:
+      "Privacy-first financial ledger managing income, expenses, budgets, receivables/payables, local receipt OCR, and financial statements locally in SQLite without cloud accounts or subscriptions.",
+    category: "Finance & FinTech",
+    secondaryCategories: ["Android & Mobile Development", "Desktop & Systems Engineering"],
+    technologies: ["Kotlin", "Rust", "UniFFI", "Jetpack Compose", "Iced", "SQLite", "OCR"],
+    releaseUrl: "https://github.com/Adrian463588/financeplus-indonesia/releases/tag/v0.3.0",
+    hasCiWorkflow: true,
+    screenshots: [],
+    personalContribution:
+      "Built the double-entry Rust accounting core, UniFFI Android bridge, Windows desktop installer, Android Material 3 application, and automated DevSecOps release pipeline.",
+    projectStatus: "released",
+    projectOrigin: "original",
+    tier: "catalog",
+    featured: false,
+    sourceReferences: [
+      "https://github.com/Adrian463588/financeplus-indonesia",
+      "https://github.com/Adrian463588/financeplus-indonesia/releases/tag/v0.3.0",
+    ],
+  },
+
+  ShieldPlus: {
+    repoName: "ShieldPlus",
+    id: "shield-plus",
+    slug: "shield-plus",
+    title: "ShieldPlus",
+    subtitle: "Experimental Local-First Windows Endpoint Security Companion",
+    summary:
+      "Open-source Windows 10/11 endpoint security companion built with Rust, Tauri v2, and React to run alongside Microsoft Defender and Windows Firewall.",
+    description:
+      "GPL-3.0 desktop security workbench exploring local-first file inspection, safeguard feeds, and Windows service lifecycle telemetry without mandatory cloud uploads.",
+    category: "Cybersecurity",
+    secondaryCategories: ["Desktop & Systems Engineering"],
+    technologies: ["Rust", "Tauri 2", "React", "TypeScript", "Windows 11", "DevSecOps"],
+    releaseUrl: "https://github.com/Adrian463588/ShieldPlus/releases/tag/v0.1.0-alpha.7",
+    hasCiWorkflow: true,
+    screenshots: [],
+    personalContribution:
+      "Built Rust scan/service core, Tauri v2 desktop dashboard, GitHub Actions CI verification, and alpha Windows x64 installer packaging.",
+    resultsAndLimitations:
+      "Experimental alpha source preview (v0.1.0-alpha.7); designed to inspect endpoint telemetry alongside native OS protections, not as a replacement for production antivirus.",
+    projectStatus: "active",
+    projectOrigin: "original",
+    tier: "catalog",
+    featured: false,
+    sourceReferences: [
+      "https://github.com/Adrian463588/ShieldPlus",
+      "https://github.com/Adrian463588/ShieldPlus/releases/tag/v0.1.0-alpha.7",
+    ],
+  },
+
+  RemotePlus: {
+    repoName: "RemotePlus",
+    id: "remote-plus",
+    slug: "remote-plus",
+    title: "RemotePlus",
+    subtitle: "Offline Android Universal IR Remote, Local Tuya LAN Hub & On-Device AI",
+    summary:
+      "Offline-first Android universal IR remote and local Wi-Fi smart home controller pairing a native Rust core with Jetpack Compose, energy monitoring, and optional local Gemma 4 E2B IT assistant.",
+    description:
+      "GPL-3.0 local-first home automation app supporting 12,124 offline infrared profiles, 20 stateful AC engines, 9,097 Tuya LAN schemas over Wi-Fi without cloud accounts, and bilingual ID/EN command parsing.",
+    category: "Android & Mobile Development",
+    secondaryCategories: ["AI & Machine Learning", "Desktop & Systems Engineering"],
+    technologies: ["Kotlin", "Rust", "Jetpack Compose", "LiteRT-LM", "Gemma 4", "Tuya LAN", "Infrared"],
+    releaseUrl: "https://github.com/Adrian463588/RemotePlus/releases/tag/v0.7.0",
+    hasCiWorkflow: true,
+    screenshots: [],
+    personalContribution:
+      "Developed stateful IR transmitter engines, local Tuya LAN device discovery/control, native Rust signal core, and offline bilingual command parser with optional Gemma 4 LiteRT-LM integration.",
+    projectStatus: "released",
+    projectOrigin: "original",
+    tier: "catalog",
+    featured: false,
+    sourceReferences: [
+      "https://github.com/Adrian463588/RemotePlus",
+      "https://github.com/Adrian463588/RemotePlus/releases/tag/v0.7.0",
+    ],
   },
 
   plsqllearn: {

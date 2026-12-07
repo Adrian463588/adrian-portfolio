@@ -236,7 +236,10 @@ export const SEO_RESOURCES: SeoResourceEntry[] = [
       },
     ],
     relatedProjectSlugs: ["automate-plus", "demo-evershop-cypress", "saucedemo-cypress-bdd-jenkins"],
-    relatedResourceSlugs: ["playwright-vs-cypress-cicd-tradeoffs"],
+    relatedResourceSlugs: [
+      "playwright-vs-cypress-cicd-tradeoffs",
+      "rust-tauri-kmp-offline-workstation-architecture",
+    ],
     competitorIds: ["selenium-ide", "katalon", "playwright", "cypress"],
     sources: [
       "https://github.com/Adrian463588/AutomatePlus",
@@ -525,8 +528,11 @@ export const SEO_RESOURCES: SeoResourceEntry[] = [
           "No. QuranPlus is built around on-device LiteRT-LM and sqlite-vec vector lookup so text queries stay on the phone.",
       },
     ],
-    relatedProjectSlugs: ["quran-plus", "adzan-plus"],
-    relatedResourceSlugs: ["ppg-watch-stress-detection-android-architecture"],
+    relatedProjectSlugs: ["quran-plus", "adzan-plus", "chat-buddy"],
+    relatedResourceSlugs: [
+      "local-rag-on-device-android-architecture",
+      "ppg-watch-stress-detection-android-architecture",
+    ],
     competitorIds: ["quran-com-android", "muslim-pro", "tarteel"],
     sources: [
       "https://github.com/Adrian463588/QuranPlus",
@@ -591,6 +597,232 @@ export const SEO_RESOURCES: SeoResourceEntry[] = [
     sources: [
       "https://github.com/Adrian463588/android-stress-detection",
       "https://github.com/Adrian463588/biosignal-stress-pipeline",
+    ],
+  },
+  {
+    slug: "local-rag-on-device-android-architecture",
+    title: "Local RAG & On-Device AI Architecture for Android",
+    seoTitle: "Local RAG & On-Device AI Architecture for Android",
+    metaDescription:
+      "Offline Android AI architecture using llama.cpp JNI, LiteRT-LM, sqlite-vec, and SQLCipher across ChatBuddy, QuranPlus, NotifPlus, and RemotePlus.",
+    kind: "guide",
+    clusterId: "offline-first-android",
+    status: "published",
+    indexable: true,
+    publishedAt: "2026-12-07T00:00:00Z",
+    reviewedAt: "2026-12-07T00:00:00Z",
+    readingTimeMinutes: 7,
+    directAnswer:
+      "Running document retrieval and quantized models directly on Android pairs bounded streaming parsers with local vector search (sqlite-vec or Room exact-cosine fallback), fail-closed SHA-256 model checks, and strict manifest permission boundaries such as omitting INTERNET where zero network calls are expected.",
+    disclosure:
+      "Architectural summary derived directly from verified first-party Android repositories (ChatBuddy, QuranPlus, MedBot, EnglishPrepAI, NotifPlus, and RemotePlus).",
+    sections: [
+      {
+        id: "runtime-stack-choices",
+        heading: "1. Choosing Between llama.cpp JNI, LiteRT-LM, and ONNX Runtime",
+        paragraphs: [
+          "Mobile devices differ widely in available RAM, thermal headroom, and NPU acceleration. Rather than coupling every Android project to a single inference runtime, our active repositories assign each runtime to the workload where its binary footprint and memory control fit best.",
+          "ChatBuddy runs Gemma 4 E2B IT through llama.cpp JNI for token-by-token chat streaming with mid-stream cancellation, paired with Silero VAD and Whisper speech pipelines. QuranPlus, MedBot, EnglishPrepAI, and RemotePlus use LiteRT-LM (with AUTO, GPU, or CPU delegation) or ONNX Runtime to answer domain queries without remote API dependencies.",
+        ],
+        bullets: [
+          "ChatBuddy indexes PDF, DOCX, and TXT files up to 200 MB via bounded streaming using all-MiniLM-L6-v2 ONNX embeddings stored in sqlite-vec, falling back to exact-cosine lookup inside Room when native extensions are unavailable.",
+          "MedBot keeps .litertlm model packs isolated inside user-selected Android Storage Access Framework (SAF) folders and validates exact byte length and SHA-256 digests before loading.",
+          "RemotePlus executes fast deterministic commands on-device for Indonesian and English appliances before handing conversational follow-ups to optional local Gemma 4 E2B IT.",
+        ],
+      },
+      {
+        id: "storage-isolation-security",
+        heading: "2. Manifest Boundaries, SQLCipher Encryption, and Grounded Citation",
+        paragraphs: [
+          "Zero-network guarantees only hold when enforced in AndroidManifest.xml and verified in CI. EnglishPrepAI and NotifPlus declare no INTERNET permission at all, making background exfiltration impossible at the OS layer.",
+          "NotifPlus captures Android NotificationListenerService alerts as immutable snapshots encrypted at rest with SQLCipher AES-256. Similarly, QuranPlus retrieves passages from verified local 30 Juz and 9-kitab databases so model outputs stay tethered to visible text sources instead of synthetic citations.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Why keep an exact-cosine fallback next to sqlite-vec?",
+        answer:
+          "Device ABIs and custom ROM environments occasionally fail native sqlite-vec loading; falling back to Room-backed cosine scoring preserves document search without crashing the app.",
+      },
+      {
+        question: "How does RemotePlus split rule parsing from local LLM inference?",
+        answer:
+          "Simple bilingual appliance phrases resolve immediately in local deterministic parsers to avoid LLM startup latency, while open-ended conversation routes optionally to Gemma 4 E2B IT.",
+      },
+    ],
+    relatedProjectSlugs: [
+      "chat-buddy",
+      "quran-plus",
+      "notif-plus",
+      "remote-plus",
+      "med-bot",
+      "english-prep-ai",
+    ],
+    relatedResourceSlugs: [
+      "quran-plus-vs-quran-com-muslim-pro-tarteel",
+      "rust-tauri-kmp-offline-workstation-architecture",
+      "offline-first-engineering-glossary",
+    ],
+    competitorIds: [],
+    sources: [
+      "https://github.com/Adrian463588/ChatBuddy",
+      "https://github.com/Adrian463588/QuranPlus",
+      "https://github.com/Adrian463588/NotifPlus",
+      "https://github.com/Adrian463588/RemotePlus",
+      "https://github.com/Adrian463588/MedBot",
+      "https://github.com/Adrian463588/EnglishPrepAI",
+    ],
+  },
+  {
+    slug: "rust-tauri-kmp-offline-workstation-architecture",
+    title: "Shared Rust Cores for Tauri v2, Iced & Kotlin Multiplatform",
+    seoTitle: "Shared Rust Cores for Tauri v2 & Kotlin Multiplatform",
+    metaDescription:
+      "How Market Plus, GenomePlus, FinancePlus Indonesia, ShieldPlus, and AutomatePlus share Rust cores across Tauri v2, UniFFI, Iced, and SQLite WAL.",
+    kind: "guide",
+    clusterId: "local-first-workstations",
+    status: "published",
+    indexable: true,
+    publishedAt: "2026-12-07T00:00:00Z",
+    reviewedAt: "2026-12-07T00:00:00Z",
+    readingTimeMinutes: 7,
+    directAnswer:
+      "Placing domain calculations, SQLite WAL migrations, and security invariants in a single Rust core allows Windows desktop shells (Tauri v2 or Iced) and Android apps (Kotlin Multiplatform / Jetpack Compose via UniFFI) to execute identical logic offline without duplicating business rules.",
+    disclosure:
+      "Grounded strictly in first-party implementation details across Market Plus (v2.5.0), GenomePlus (v0.2.1), FinancePlus Indonesia (v0.3.0), ShieldPlus (v0.1.0-alpha.7), and AutomatePlus (v1.7.1).",
+    sections: [
+      {
+        id: "shared-core-topology",
+        heading: "1. Desktop + Mobile Topology: Tauri v2, Iced, and UniFFI",
+        paragraphs: [
+          "Rewriting numerical engines in both TypeScript and Kotlin introduces divergence between desktop and phone builds. Market Plus and FinancePlus Indonesia resolve that drift by compiling mathematical rules, database persistence, and validation guards inside shared Rust crates.",
+          "On Windows, Market Plus and GenomePlus pair Rust with Tauri v2 and React 19 + TypeScript (and Iced on FinancePlus Indonesia's desktop target), while Android clients call the same Rust libraries over Mozilla UniFFI bindings directly from Kotlin and Jetpack Compose.",
+        ],
+        bullets: [
+          "Market Plus enforces point-in-time SQL queries (available_ts <= decision_ts) and append-only recommendation_log tables in SQLite WAL, while rejecting any API key with trade or withdrawal scopes.",
+          "GenomePlus combines Rust Edition 2024, Tauri v2, SeaORM, and SQLite WAL + FTS5 to store FASTQ QC, indexed variant tracks, and GRM/GBLUP calculations alongside optional local Ollama runtimes.",
+          "FinancePlus Indonesia mirrors Windows desktop packages (.exe and portable .zip) and Android APKs in synchronized v0.3.0 releases with double-entry ledger invariants and local receipt OCR.",
+        ],
+      },
+      {
+        id: "workstation-preflight-boundaries",
+        heading: "2. Guardrails, Process Lifecycle, and Honest Alpha Boundaries",
+        paragraphs: [
+          "Local desktop workstations often invoke external command-line binaries or inspect OS services. Both AutomatePlus and ShieldPlus isolate native execution in the Rust layer so the UI renders explicit preflight status instead of failing silently.",
+          "ShieldPlus runs alongside Microsoft Defender and Windows Firewall as an experimental local companion in v0.1.0-alpha.7, whereas GenomePlus explicitly flags every genomic estimation view as research-only and never a clinical diagnostic tool.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Why combine SQLite WAL with SeaORM or raw Rust migrations instead of client-only IndexedDB?",
+        answer:
+          "Desktop bioinformatics files, order-flow series, and double-entry accounting ledgers benefit from transactional ACID guarantees, deterministic file portability, and single-file checksum verification that WAL-mode SQLite provides cleanly.",
+      },
+      {
+        question: "Does Market Plus execute live brokerage trades?",
+        answer:
+          "No. Market Plus explicitly forbids order routing or custody and rejects imported exchange or broker credentials containing trade, transfer, or withdrawal permissions.",
+      },
+    ],
+    relatedProjectSlugs: [
+      "market-plus",
+      "genomeplus",
+      "financeplus-indonesia",
+      "shield-plus",
+      "automate-plus",
+    ],
+    relatedResourceSlugs: [
+      "automate-plus-vs-selenium-ide-katalon",
+      "local-rag-on-device-android-architecture",
+      "offline-first-engineering-glossary",
+    ],
+    competitorIds: [],
+    sources: [
+      "https://github.com/Adrian463588/market-plus",
+      "https://github.com/Adrian463588/genomeplus",
+      "https://github.com/Adrian463588/financeplus-indonesia",
+      "https://github.com/Adrian463588/ShieldPlus",
+      "https://github.com/Adrian463588/AutomatePlus",
+    ],
+  },
+  {
+    slug: "offline-first-engineering-glossary",
+    title: "Offline-First Engineering Glossary: WAL, UniFFI, sqlite-vec & SessionIR",
+    seoTitle: "Offline-First Engineering Glossary: WAL, UniFFI & RAG",
+    metaDescription:
+      "Technical definitions for SQLite WAL, sqlite-vec, UniFFI, LiteRT-LM, SessionIR, and GBLUP as used across Adrian Syah Abidin's open-source repositories.",
+    kind: "guide",
+    clusterId: "local-first-workstations",
+    status: "published",
+    indexable: true,
+    publishedAt: "2026-12-07T00:00:00Z",
+    reviewedAt: "2026-12-07T00:00:00Z",
+    readingTimeMinutes: 5,
+    directAnswer:
+      "A concise technical glossary explaining the storage engines, cross-language FFI bridges, vector indexes, and verification schemas shared across this portfolio's Windows workstations and offline-first Android applications.",
+    disclosure:
+      "Every term below maps to concrete modules verified inside public repositories on GitHub under github.com/Adrian463588.",
+    sections: [
+      {
+        id: "storage-and-ffi-terms",
+        heading: "1. Local Persistence & Cross-Language Bindings",
+        paragraphs: [
+          "Across desktop and mobile tools, consistent storage modes and deterministic FFI bindings prevent UI layers from duplicating parsing or math logic.",
+        ],
+        bullets: [
+          "SQLite WAL (Write-Ahead Logging): journal mode enabled in Market Plus and GenomePlus allowing concurrent local reads while appending verified market bars or indexed genomic tracks.",
+          "SQLCipher AES-256: encrypted SQLite wrapper used in NotifPlus to keep locally captured notification snapshots encrypted at rest with zero network permissions.",
+          "UniFFI: multi-language bindings generator from Rust crates into Kotlin/Android UIs, sharing identical double-entry accounting (FinancePlus Indonesia) and analytical engines (Market Plus).",
+          "Point-in-Time Query Constraint (available_ts <= decision_ts): temporal guard enforced in Market Plus backtests so indicators never peek at future bar revisions or delayed releases.",
+        ],
+      },
+      {
+        id: "ai-and-automation-terms",
+        heading: "2. On-Device AI, IR & Verification Primitives",
+        paragraphs: [
+          "Offline inference and automated test synthesis rely on compact runtime formats, bounded retrieval indexes, and explicit state contracts.",
+        ],
+        bullets: [
+          "sqlite-vec: embedded vector search extension inside SQLite paired with all-MiniLM-L6-v2 embeddings in ChatBuddy and local text corpora in QuranPlus.",
+          "LiteRT-LM & llama.cpp JNI: local inference runtimes routing quantized models across CPU/GPU on Android in MedBot, EnglishPrepAI, RemotePlus, and ChatBuddy.",
+          "SessionIR: typed intermediate automation format inside AutomatePlus that compiles one recorded or authored workflow into Playwright, Selenium, Appium, or k6 scripts.",
+          "GRM / GBLUP: Genomic Relationship Matrix and Best Linear Unbiased Prediction quantitative genetics estimators implemented inside GenomePlus strictly for offline research exploration.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Why build a portfolio glossary tied to repository primitives?",
+        answer:
+          "Shared terms like WAL, UniFFI, sqlite-vec, and SessionIR appear across multiple independent apps; documenting their exact roles connects cross-domain case studies cleanly.",
+      },
+      {
+        question: "Do any of these local primitives require paid cloud APIs to function?",
+        answer:
+          "No. SQLite WAL, SQLCipher, sqlite-vec, UniFFI, SessionIR, and on-device LiteRT-LM or llama.cpp run completely locally once installed.",
+      },
+    ],
+    relatedProjectSlugs: [
+      "market-plus",
+      "genomeplus",
+      "chat-buddy",
+      "quran-plus",
+      "notif-plus",
+    ],
+    relatedResourceSlugs: [
+      "local-rag-on-device-android-architecture",
+      "rust-tauri-kmp-offline-workstation-architecture",
+      "coffee-brew-ratio-extraction-calculator",
+    ],
+    competitorIds: [],
+    sources: [
+      "https://github.com/Adrian463588/market-plus",
+      "https://github.com/Adrian463588/genomeplus",
+      "https://github.com/Adrian463588/ChatBuddy",
+      "https://github.com/Adrian463588/NotifPlus",
+      "https://github.com/Adrian463588/AutomatePlus",
     ],
   },
   // Intentionally gated review/draft records proving exclusion from sitemap & static HTML output

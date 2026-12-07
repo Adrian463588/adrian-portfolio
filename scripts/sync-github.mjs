@@ -19,6 +19,7 @@ export function mapGitHubRepo(repo) {
     archived: Boolean(repo.archived),
     license: repo.license?.spdx_id && repo.license.spdx_id !== "NOASSERTION" ? repo.license.spdx_id : null,
     stars: Number(repo.stargazers_count || 0),
+    forks: Number(repo.forks_count || 0),
     defaultBranch: repo.default_branch || "main",
     createdAt: repo.created_at || "",
     updatedAt: repo.updated_at || "",

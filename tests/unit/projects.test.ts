@@ -146,7 +146,16 @@ describe("projects catalog & domain logic", () => {
 
   it("keeps internal Berijalan enterprise cases out of the public projects catalog and strips dead ephemeral demos", () => {
     expect(projects.every((p) => p.projectOrigin !== "professional")).toBe(true);
-    expect(projects.length).toBe(71);
+    expect(projects.length).toBe(76);
+    for (const slug of [
+      "market-plus",
+      "genomeplus",
+      "financeplus-indonesia",
+      "shield-plus",
+      "remote-plus",
+    ]) {
+      expect(getProjectBySlug(projects, slug)).toBeDefined();
+    }
     expect(getProjectBySlug(projects, "archer-upgrade")).toBeUndefined();
     expect(getProjectBySlug(projects, "android-wear-stress-assistant")).toBeUndefined();
     expect(getProjectBySlug(projects, "android-stress-detection")).toBeDefined();

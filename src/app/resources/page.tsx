@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site.config";
 import { TOPIC_CLUSTERS } from "@/data/seo/topic-clusters";
-import { canonicalPath, canonicalUrl } from "@/lib/seo";
+import { canonicalPath, canonicalUrl, serializeJsonLd } from "@/lib/seo";
 import { buildResourcesHubJsonLd, getPublishedResources } from "@/lib/seo-resources";
 import { Badge } from "@/components/ui/Badge";
 
@@ -46,7 +46,7 @@ export default function ResourcesHubPage() {
     <div className="min-h-[calc(100vh-68px)] bg-[#08090C]/86 px-6 py-14 backdrop-blur-[2px] sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
 
       <div className="mx-auto max-w-[1160px] space-y-14">

@@ -3,7 +3,7 @@ import { COMPETITORS } from "@/data/seo/competitors";
 import { KEYWORD_MAP } from "@/data/seo/keyword-map";
 import { SEO_RESOURCES } from "@/data/seo/resources";
 import { TOPIC_CLUSTERS } from "@/data/seo/topic-clusters";
-import { ENTITY_IDS, absoluteAssetUrl, canonicalUrl } from "@/lib/seo";
+import { ENTITY_IDS, absoluteAssetUrl, canonicalUrl, getSiteIdentityGraphNodes } from "@/lib/seo";
 import type { Project } from "@/types";
 import type {
   CompetitorRecord,
@@ -282,20 +282,41 @@ export function buildResourcesHubJsonLd(entries: SeoResourceEntry[] = getPublish
         "@type": "CollectionPage",
         "@id": `${hubUrl}#collection`,
         url: hubUrl,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": hubUrl,
+        },
         name: `Engineering Resources & Tools | ${SITE_CONFIG.name}`,
         description:
           "Engineering guides, transparent tool comparisons, and verified browser calculators spanning QA automation, offline-first Android, coffee extraction math, and perfumery formulas.",
+        author: { "@id": ENTITY_IDS.person },
+        publisher: { "@id": ENTITY_IDS.person },
         isPartOf: { "@id": ENTITY_IDS.website },
         about: { "@id": ENTITY_IDS.person },
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: entries.length,
-          itemListElement: entries.map((entry, idx) => ({
-            "@type": "ListItem",
-            position: idx + 1,
-            name: entry.title,
-            url: canonicalUrl(`/resources/${entry.slug}/`),
-          })),
+          itemListElement: entries.map((entry, idx) => {
+            const entryUrl = canonicalUrl(`/resources/${entry.slug}/`);
+            const publishedDate = entry.publishedAt ?? entry.reviewedAt;
+            return {
+              "@type": "ListItem",
+              position: idx + 1,
+              name: entry.title,
+              url: entryUrl,
+              item: {
+                "@type": entry.kind === "tool" ? "WebApplication" : "TechArticle",
+                "@id": `${entryUrl}#primary`,
+                name: entry.title,
+                headline: entry.title,
+                description: entry.metaDescription,
+                url: entryUrl,
+                datePublished: publishedDate,
+                dateModified: entry.reviewedAt,
+                author: { "@id": ENTITY_IDS.person },
+              },
+            };
+          }),
         },
       },
       {
@@ -305,6 +326,7 @@ export function buildResourcesHubJsonLd(entries: SeoResourceEntry[] = getPublish
           { "@type": "ListItem", position: 2, name: "Resources", item: hubUrl },
         ],
       },
+      ...getSiteIdentityGraphNodes(),
     ],
   };
 }
@@ -312,15 +334,21 @@ export function buildResourcesHubJsonLd(entries: SeoResourceEntry[] = getPublish
 export function buildResourceDetailJsonLd(entry: SeoResourceEntry) {
   const pageUrl = canonicalUrl(`/resources/${entry.slug}/`);
   const cluster = getClusterById(entry.clusterId);
+  const publishedDate = entry.publishedAt ?? entry.reviewedAt;
   const graph: Array<Record<string, unknown>> = [
     {
       "@type": entry.kind === "tool" ? "WebApplication" : "TechArticle",
       "@id": `${pageUrl}#primary`,
       url: pageUrl,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": pageUrl,
+      },
       name: entry.title,
       headline: entry.title,
       description: entry.metaDescription,
       inLanguage: SITE_CONFIG.language,
+      datePublished: publishedDate,
       dateModified: entry.reviewedAt,
       author: { "@id": ENTITY_IDS.person },
       publisher: { "@id": ENTITY_IDS.person },
@@ -343,6 +371,7 @@ export function buildResourceDetailJsonLd(entry: SeoResourceEntry) {
         { "@type": "ListItem", position: 3, name: entry.title, item: pageUrl },
       ],
     },
+    ...getSiteIdentityGraphNodes(),
   ];
 
   if (entry.faq.length > 0) {

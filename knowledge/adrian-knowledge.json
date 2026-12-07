@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-11-27T15:10:31.552Z",
+  "lastUpdated": "2026-12-07T12:18:09.035Z",
   "persona": {
     "assistantName": "Ask Adrian",
     "ownerName": "Adrian Syah Abidin",
@@ -729,7 +729,7 @@
     ]
   },
   "projects": {
-    "totalCount": 71,
+    "totalCount": 76,
     "featuredSlugs": [
       "android-stress-detection",
       "quran-plus",
@@ -776,7 +776,7 @@
         "resultsAndLimitations": "This project is an experimental research prototype for stress monitoring and decision support, not a medical diagnostic tool. Phone v0.1.5 and Watch v0.1.1 are internal debug previews; full-channel Watch acceptance remains partial due to diagnostic Red timestamp conflicts, and AI+ local corpus/web citations are not clinically validated.",
         "caseStudyPath": "/projects/android-stress-detection/",
         "repositoryUrl": "https://github.com/Adrian463588/android-stress-detection",
-        "updatedAt": "2026-11-15"
+        "updatedAt": "2026-12-07"
       },
       {
         "id": "quran-plus",
@@ -815,7 +815,7 @@
         "caseStudyPath": "/projects/quran-plus/",
         "repositoryUrl": "https://github.com/Adrian463588/QuranPlus",
         "releaseUrl": "https://github.com/Adrian463588/QuranPlus/releases/tag/v1.0.13",
-        "updatedAt": "2026-11-21"
+        "updatedAt": "2026-12-05"
       },
       {
         "id": "coffee-creator",
@@ -842,7 +842,7 @@
         "caseStudyPath": "/projects/coffee-creator/",
         "repositoryUrl": "https://github.com/Adrian463588/coffee-creator",
         "releaseUrl": "https://github.com/Adrian463588/coffee-creator/releases/tag/v1.14.7",
-        "updatedAt": "2026-11-14"
+        "updatedAt": "2026-12-05"
       },
       {
         "id": "adzan-plus",
@@ -873,7 +873,7 @@
         "caseStudyPath": "/projects/adzan-plus/",
         "repositoryUrl": "https://github.com/Adrian463588/AdzanPlus",
         "releaseUrl": "https://github.com/Adrian463588/AdzanPlus/releases/tag/v2.2.1",
-        "updatedAt": "2026-11-14"
+        "updatedAt": "2026-12-05"
       },
       {
         "id": "parfum-creator",
@@ -912,7 +912,7 @@
         "caseStudyPath": "/projects/parfum-creator/",
         "repositoryUrl": "https://github.com/Adrian463588/ParfumCreator",
         "releaseUrl": "https://github.com/Adrian463588/ParfumCreator/releases/tag/v1.3.1",
-        "updatedAt": "2026-11-25"
+        "updatedAt": "2026-12-05"
       },
       {
         "id": "automate-plus",
@@ -951,7 +951,7 @@
         "caseStudyPath": "/projects/automate-plus/",
         "repositoryUrl": "https://github.com/Adrian463588/AutomatePlus",
         "releaseUrl": "https://github.com/Adrian463588/AutomatePlus/releases/tag/v1.7.1",
-        "updatedAt": "2026-10-13"
+        "updatedAt": "2026-11-30"
       },
       {
         "id": "dual-vm-observability-stack",
@@ -1012,7 +1012,7 @@
         "caseStudyPath": "/projects/chat-buddy/",
         "repositoryUrl": "https://github.com/Adrian463588/ChatBuddy",
         "releaseUrl": "https://github.com/Adrian463588/ChatBuddy/releases/tag/v0.2.0",
-        "updatedAt": "2026-09-22"
+        "updatedAt": "2026-12-05"
       },
       {
         "id": "english-prep-ai",
@@ -1049,7 +1049,7 @@
         "caseStudyPath": "/projects/english-prep-ai/",
         "repositoryUrl": "https://github.com/Adrian463588/EnglishPrepAI",
         "releaseUrl": "https://github.com/Adrian463588/EnglishPrepAI/releases/tag/v1.2.0",
-        "updatedAt": "2026-11-17"
+        "updatedAt": "2026-12-06"
       },
       {
         "id": "med-bot",
@@ -1079,7 +1079,7 @@
         "resultsAndLimitations": "Informational health companion only; explicitly bounded against autonomous clinical diagnosis.",
         "caseStudyPath": "/projects/med-bot/",
         "repositoryUrl": "https://github.com/Adrian463588/MedBot",
-        "updatedAt": "2026-08-27"
+        "updatedAt": "2026-12-05"
       },
       {
         "id": "hsk1-vocabulary-master",
@@ -1133,30 +1133,89 @@
         "updatedAt": "2026-05-13"
       },
       {
-        "id": "auu-ahh-cafe-menu",
-        "slug": "auu-ahh-cafe-menu",
-        "title": "AUU AHH Cafe — DevSecOps & SRE Portfolio",
-        "subtitle": "Hardened Next.js CI/CD, Secret Scanning & Operations Runbooks",
-        "summary": "Next.js 16 + TypeScript static application demonstrating hardened GitHub Actions CI with Gitleaks, dependency auditing, SHA-pinned actions, Playwright/axe gates, and SRE runbooks.",
-        "description": "Reference DevSecOps repository combining strict supply-chain controls (SHA-pinned workflows, read-only permissions, Gitleaks history scanning) with automated browser accessibility and static artifact integrity.",
-        "category": "DevOps & DevSecOps",
+        "id": "market-plus",
+        "slug": "market-plus",
+        "title": "Market Plus",
+        "subtitle": "Local-First Multi-Asset Market Intelligence & Quantitative Research Workstation",
+        "summary": "Local-first market intelligence and research journal workstation combining a shared Rust engine, SQLite WAL storage, Tauri 2 desktop charts, and Android KMP Compose screens.",
+        "description": "Cross-platform market research workspace across Windows (Tauri 2 + React + TradingView Lightweight Charts) and Android (Kotlin Multiplatform + Jetpack Compose), supporting causal walk-forward strategy backtesting and immutable SQLite recommendation logging without brokerage order execution.",
+        "category": "Finance & FinTech",
         "technologies": [
-          "Next.js 16",
+          "Rust",
+          "Tauri 2",
+          "Kotlin Multiplatform",
+          "Jetpack Compose",
+          "SQLite",
+          "UniFFI",
+          "TypeScript"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "released",
+        "personalContribution": "Built the shared Rust analytical engine with point-in-time SQLite WAL storage, UniFFI mobile bindings, Tauri 2 desktop workbench, Android KMP/Compose screens, and API permission guardrails rejecting trade/withdrawal keys.",
+        "caseStudyPath": "/projects/market-plus/",
+        "repositoryUrl": "https://github.com/Adrian463588/market-plus",
+        "releaseUrl": "https://github.com/Adrian463588/market-plus/releases/tag/v2.5.0",
+        "updatedAt": "2026-12-07"
+      },
+      {
+        "id": "genomeplus",
+        "slug": "genomeplus",
+        "title": "GenomePlus",
+        "subtitle": "Offline-First Windows Bioinformatics & Predictive Breeding Workbench",
+        "summary": "Offline Windows x64 bioinformatics and quantitative breeding workstation built with Rust (Edition 2024), Tauri v2, SeaORM/SQLite FTS5, GRM/GBLUP math, and optional local Ollama integration.",
+        "description": "Local research workbench unifying sequencing quality control, variant/chromosome browsing, sparse single-cell exploration, and relationship-matrix GBLUP estimation inside a checksummed SQLite workspace without uploading sequence files to external servers.",
+        "category": "Research & Academic Projects",
+        "technologies": [
+          "Rust",
+          "Tauri 2",
+          "React",
           "TypeScript",
-          "GitHub Actions",
-          "Gitleaks",
-          "Playwright",
-          "axe-core"
+          "SQLite FTS5",
+          "SeaORM",
+          "Ollama"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "released",
+        "personalContribution": "Architected the Rust/Tauri v2 desktop runtime, SeaORM SQLite WAL/FTS5 persistence, GRM/GBLUP quantitative genetics engine, and hidden Windows subprocess lifecycle management.",
+        "resultsAndLimitations": "Strictly research use only; not a medical device and never intended for clinical diagnosis or prescriptive treatment decisions.",
+        "caseStudyPath": "/projects/genomeplus/",
+        "repositoryUrl": "https://github.com/Adrian463588/genomeplus",
+        "releaseUrl": "https://github.com/Adrian463588/genomeplus/releases/tag/v0.2.1",
+        "updatedAt": "2026-12-07"
+      },
+      {
+        "id": "shield-plus",
+        "slug": "shield-plus",
+        "title": "ShieldPlus",
+        "subtitle": "Experimental Local-First Windows Endpoint Security Companion",
+        "summary": "Open-source Windows 10/11 endpoint security companion built with Rust, Tauri v2, and React to run alongside Microsoft Defender and Windows Firewall.",
+        "description": "GPL-3.0 desktop security workbench exploring local-first file inspection, safeguard feeds, and Windows service lifecycle telemetry without mandatory cloud uploads.",
+        "category": "Cybersecurity",
+        "technologies": [
+          "Rust",
+          "Tauri 2",
+          "React",
+          "TypeScript",
+          "Windows 11",
+          "DevSecOps"
         ],
         "tier": "catalog",
         "featured": false,
         "flagship": false,
         "projectOrigin": "original",
         "projectStatus": "active",
-        "personalContribution": "Built the static menu application alongside hardened CI security gates, supply-chain checksum checks, Playwright/axe tests, and SRE runbooks.",
-        "caseStudyPath": "/projects/auu-ahh-cafe-menu/",
-        "repositoryUrl": "https://github.com/Adrian463588/auu-ahh-cafe-menu",
-        "updatedAt": "2026-11-25"
+        "personalContribution": "Built Rust scan/service core, Tauri v2 desktop dashboard, GitHub Actions CI verification, and alpha Windows x64 installer packaging.",
+        "resultsAndLimitations": "Experimental alpha source preview (v0.1.0-alpha.7); designed to inspect endpoint telemetry alongside native OS protections, not as a replacement for production antivirus.",
+        "caseStudyPath": "/projects/shield-plus/",
+        "repositoryUrl": "https://github.com/Adrian463588/ShieldPlus",
+        "releaseUrl": "https://github.com/Adrian463588/ShieldPlus/releases/tag/v0.1.0-alpha.7",
+        "updatedAt": "2026-12-07"
       },
       {
         "id": "demo-evershop-cypress",
@@ -1182,7 +1241,248 @@
         "personalContribution": "Implemented POM selectors, custom Cypress commands, auth/checkout/product specs, Jenkinsfile pipeline, and nightly CI schedules.",
         "caseStudyPath": "/projects/demo-evershop-cypress/",
         "repositoryUrl": "https://github.com/Adrian463588/DemoEvershopCypress",
-        "updatedAt": "2026-11-25"
+        "updatedAt": "2026-12-07"
+      },
+      {
+        "id": "financeplus-indonesia",
+        "slug": "financeplus-indonesia",
+        "title": "FinancePlus Indonesia",
+        "subtitle": "Offline Double-Entry Accounting & Local OCR for Windows and Android",
+        "summary": "Offline Indonesian personal and small-business double-entry accounting app pairing a shared Rust core via UniFFI with Windows Iced/desktop and Android Jetpack Compose UIs.",
+        "description": "Privacy-first financial ledger managing income, expenses, budgets, receivables/payables, local receipt OCR, and financial statements locally in SQLite without cloud accounts or subscriptions.",
+        "category": "Finance & FinTech",
+        "technologies": [
+          "Kotlin",
+          "Rust",
+          "UniFFI",
+          "Jetpack Compose",
+          "Iced",
+          "SQLite",
+          "OCR"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "released",
+        "personalContribution": "Built the double-entry Rust accounting core, UniFFI Android bridge, Windows desktop installer, Android Material 3 application, and automated DevSecOps release pipeline.",
+        "caseStudyPath": "/projects/financeplus-indonesia/",
+        "repositoryUrl": "https://github.com/Adrian463588/financeplus-indonesia",
+        "releaseUrl": "https://github.com/Adrian463588/financeplus-indonesia/releases/tag/v0.3.0",
+        "updatedAt": "2026-12-05"
+      },
+      {
+        "id": "remote-plus",
+        "slug": "remote-plus",
+        "title": "RemotePlus",
+        "subtitle": "Offline Android Universal IR Remote, Local Tuya LAN Hub & On-Device AI",
+        "summary": "Offline-first Android universal IR remote and local Wi-Fi smart home controller pairing a native Rust core with Jetpack Compose, energy monitoring, and optional local Gemma 4 E2B IT assistant.",
+        "description": "GPL-3.0 local-first home automation app supporting 12,124 offline infrared profiles, 20 stateful AC engines, 9,097 Tuya LAN schemas over Wi-Fi without cloud accounts, and bilingual ID/EN command parsing.",
+        "category": "Android & Mobile Development",
+        "technologies": [
+          "Kotlin",
+          "Rust",
+          "Jetpack Compose",
+          "LiteRT-LM",
+          "Gemma 4",
+          "Tuya LAN",
+          "Infrared"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "released",
+        "personalContribution": "Developed stateful IR transmitter engines, local Tuya LAN device discovery/control, native Rust signal core, and offline bilingual command parser with optional Gemma 4 LiteRT-LM integration.",
+        "caseStudyPath": "/projects/remote-plus/",
+        "repositoryUrl": "https://github.com/Adrian463588/RemotePlus",
+        "releaseUrl": "https://github.com/Adrian463588/RemotePlus/releases/tag/v0.7.0",
+        "updatedAt": "2026-12-05"
+      },
+      {
+        "id": "tab-sign-screen-sharing",
+        "slug": "tab-sign-screen-sharing",
+        "title": "TabSign — ScreenSharing & S-Pen Input",
+        "subtitle": "Low-Latency Windows Mirroring, W3C Pointer Injection & scrcpy",
+        "summary": "Bidirectional Windows–Android tablet bridge streaming live screens over binary WebSockets so Samsung S-Pen stylus strokes map to Win32 SendInput digital signatures.",
+        "description": "FastAPI + WebSockets + Win32 SendInput systems tool enabling natural stylus signing on web PDFs/forms alongside automated scrcpy Android-to-Windows mirroring.",
+        "category": "Desktop & Systems Engineering",
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "WebSockets",
+          "Win32 API",
+          "scrcpy",
+          "W3C Pointer Events"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "released",
+        "personalContribution": "Built screen capture streamer, Win32 SendInput pointer injector with palm rejection and click deadzone filter, scrcpy lifecycle manager, and v1.5.0 release.",
+        "caseStudyPath": "/projects/tab-sign-screen-sharing/",
+        "repositoryUrl": "https://github.com/Adrian463588/ScreenSharingWindowsInput",
+        "releaseUrl": "https://github.com/Adrian463588/ScreenSharingWindowsInput/releases/tag/v1.5.0",
+        "updatedAt": "2026-12-05"
+      },
+      {
+        "id": "ppt-controller",
+        "slug": "ppt-controller",
+        "title": "PPTController",
+        "subtitle": "WebSocket & Android ADB Wireless Presentation Remote + Laser",
+        "summary": "MIT-licensed FastAPI + WebSocket wireless slide presenter and laser pointer controller supporting PowerPoint, Canva, Google Slides, and physical volume-button navigation.",
+        "description": "Sub-15ms LAN presentation remote pairing a Python FastAPI desktop server and transparent screen laser overlay with an Android companion APK (PPTRemote.apk).",
+        "category": "Desktop & Systems Engineering",
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "WebSockets",
+          "Android ADB",
+          "Kotlin"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "released",
+        "personalContribution": "Built FastAPI WebSocket server, desktop laser overlay, anti-double-jump key debouncing, and companion Android remote APK.",
+        "caseStudyPath": "/projects/ppt-controller/",
+        "repositoryUrl": "https://github.com/Adrian463588/PPTController",
+        "releaseUrl": "https://github.com/Adrian463588/PPTController/releases/tag/v1.3.3",
+        "updatedAt": "2026-12-05"
+      },
+      {
+        "id": "signal-booster",
+        "slug": "signal-booster",
+        "title": "SignalBooster",
+        "subtitle": "Android Connectivity Diagnostics, QoE Probe & Privacy Resilience",
+        "summary": "Android connectivity diagnostics app for monitoring network quality and signal performance.",
+        "description": "Local-first network diagnostics suite offering live QoE probes, crowd-band analysis, Shizuku capability inspection, and DevSecOps CI checks.",
+        "category": "Android & Mobile Development",
+        "technologies": [
+          "Kotlin",
+          "Jetpack Compose",
+          "Hilt",
+          "Shizuku",
+          "DevSecOps CI"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "active",
+        "personalContribution": "Implemented Clean Architecture layers, Hilt DI, telephony/Wi-Fi telemetry probes, and DevSecOps Git hooks & GitHub Actions CI.",
+        "caseStudyPath": "/projects/signal-booster/",
+        "repositoryUrl": "https://github.com/Adrian463588/SignalBooster",
+        "updatedAt": "2026-12-05"
+      },
+      {
+        "id": "notif-plus",
+        "slug": "notif-plus",
+        "title": "NotifPlus",
+        "subtitle": "Zero-Internet Privacy-First Notification History Archiver",
+        "summary": "Offline Android app for saving and organizing notification history locally.",
+        "description": "Privacy-respecting local notification logger and media archiver enforcing zero-internet manifest guarantees and automated DevSecOps scanning.",
+        "category": "Android & Mobile Development",
+        "technologies": [
+          "Kotlin",
+          "Jetpack Compose",
+          "Room",
+          "SQLCipher",
+          "Hilt",
+          "Material 3",
+          "DevSecOps"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "active",
+        "personalContribution": "Built NotificationListenerService persistence in Room, per-app filter rules, Hilt DI graph, and DevSecOps security workflow.",
+        "caseStudyPath": "/projects/notif-plus/",
+        "repositoryUrl": "https://github.com/Adrian463588/NotifPlus",
+        "updatedAt": "2026-12-05"
+      },
+      {
+        "id": "auu-ahh-cafe-menu",
+        "slug": "auu-ahh-cafe-menu",
+        "title": "AUU AHH Cafe — DevSecOps & SRE Portfolio",
+        "subtitle": "Hardened Next.js CI/CD, Secret Scanning & Operations Runbooks",
+        "summary": "Next.js 16 + TypeScript static application demonstrating hardened GitHub Actions CI with Gitleaks, dependency auditing, SHA-pinned actions, Playwright/axe gates, and SRE runbooks.",
+        "description": "Reference DevSecOps repository combining strict supply-chain controls (SHA-pinned workflows, read-only permissions, Gitleaks history scanning) with automated browser accessibility and static artifact integrity.",
+        "category": "DevOps & DevSecOps",
+        "technologies": [
+          "Next.js 16",
+          "TypeScript",
+          "GitHub Actions",
+          "Gitleaks",
+          "Playwright",
+          "axe-core"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "active",
+        "personalContribution": "Built the static menu application alongside hardened CI security gates, supply-chain checksum checks, Playwright/axe tests, and SRE runbooks.",
+        "caseStudyPath": "/projects/auu-ahh-cafe-menu/",
+        "repositoryUrl": "https://github.com/Adrian463588/auu-ahh-cafe-menu",
+        "updatedAt": "2026-12-01"
+      },
+      {
+        "id": "techno-loyalty-program",
+        "slug": "techno-loyalty-program",
+        "title": "Employee Loyalty Program Platform",
+        "subtitle": "Token & Reward Management Monorepo (Next.js, Express, Prisma, PostgreSQL)",
+        "summary": "Role-based employee loyalty platform built for managing shift tokens, audit logs, and reward redemptions across Optel and Techno divisions.",
+        "description": "Full-stack monorepo pairing a Next.js + NextAuth frontend with an Express + Prisma + PostgreSQL API, Cypress E2E test suite, and deployment CI.",
+        "category": "Frontend & Web Development",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Express",
+          "Prisma",
+          "PostgreSQL",
+          "Cypress"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "bootcamp",
+        "projectStatus": "completed",
+        "personalContribution": "Built Next.js frontend workflows, Express/Prisma API endpoints, TSV/XLSX template import handling, and Cypress test coverage.",
+        "resultsAndLimitations": "Temporary sslip.io preview endpoint from development is no longer active; source repository and architecture specs remain public.",
+        "caseStudyPath": "/projects/techno-loyalty-program/",
+        "repositoryUrl": "https://github.com/Adrian463588/TechnoLoyaltyProgram",
+        "updatedAt": "2026-11-26"
+      },
+      {
+        "id": "znl-kost-putri",
+        "slug": "znl-kost-putri",
+        "title": "ZNL Kost Putri Landing Page",
+        "subtitle": "Next.js 16 + shadcn/ui + Vitest Production Property Showcase",
+        "summary": "Fast, responsive Next.js 16 landing page for residential housing in Yogyakarta built with React 19, Tailwind CSS v4, shadcn/ui, Biome, Vitest, and CI.",
+        "description": "Conversion-focused web showcase highlighting room galleries, facility specs, map integration, and direct WhatsApp inquiry links.",
+        "category": "Frontend & Web Development",
+        "technologies": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "Vitest"
+        ],
+        "tier": "catalog",
+        "featured": false,
+        "flagship": false,
+        "projectOrigin": "original",
+        "projectStatus": "released",
+        "personalContribution": "Designed and implemented modular Next.js App Router architecture, Biome + ESLint quality checks, Vitest tests, and CI deployment.",
+        "caseStudyPath": "/projects/znl-kost-putri/",
+        "repositoryUrl": "https://github.com/Adrian463588/ZNLKostPutri",
+        "demoUrl": "https://znlkostputri.edgeone.dev/",
+        "updatedAt": "2026-11-26"
       },
       {
         "id": "biosignal-stress-pipeline",
@@ -1210,33 +1510,6 @@
         "caseStudyPath": "/projects/biosignal-stress-pipeline/",
         "repositoryUrl": "https://github.com/Adrian463588/biosignal-stress-pipeline",
         "updatedAt": "2026-10-25"
-      },
-      {
-        "id": "tab-sign-screen-sharing",
-        "slug": "tab-sign-screen-sharing",
-        "title": "TabSign — ScreenSharing & S-Pen Input",
-        "subtitle": "Low-Latency Windows Mirroring, W3C Pointer Injection & scrcpy",
-        "summary": "Bidirectional Windows–Android tablet bridge streaming live screens over binary WebSockets so Samsung S-Pen stylus strokes map to Win32 SendInput digital signatures.",
-        "description": "FastAPI + WebSockets + Win32 SendInput systems tool enabling natural stylus signing on web PDFs/forms alongside automated scrcpy Android-to-Windows mirroring.",
-        "category": "Desktop & Systems Engineering",
-        "technologies": [
-          "Python",
-          "FastAPI",
-          "WebSockets",
-          "Win32 API",
-          "scrcpy",
-          "W3C Pointer Events"
-        ],
-        "tier": "catalog",
-        "featured": false,
-        "flagship": false,
-        "projectOrigin": "original",
-        "projectStatus": "released",
-        "personalContribution": "Built screen capture streamer, Win32 SendInput pointer injector with palm rejection and click deadzone filter, scrcpy lifecycle manager, and v1.5.0 release.",
-        "caseStudyPath": "/projects/tab-sign-screen-sharing/",
-        "repositoryUrl": "https://github.com/Adrian463588/ScreenSharingWindowsInput",
-        "releaseUrl": "https://github.com/Adrian463588/ScreenSharingWindowsInput/releases/tag/v1.5.0",
-        "updatedAt": "2026-10-09"
       },
       {
         "id": "ledger-scope",
@@ -1267,32 +1540,6 @@
         "updatedAt": "2026-10-09"
       },
       {
-        "id": "ppt-controller",
-        "slug": "ppt-controller",
-        "title": "PPTController",
-        "subtitle": "WebSocket & Android ADB Wireless Presentation Remote + Laser",
-        "summary": "MIT-licensed FastAPI + WebSocket wireless slide presenter and laser pointer controller supporting PowerPoint, Canva, Google Slides, and physical volume-button navigation.",
-        "description": "Sub-15ms LAN presentation remote pairing a Python FastAPI desktop server and transparent screen laser overlay with an Android companion APK (PPTRemote.apk).",
-        "category": "Desktop & Systems Engineering",
-        "technologies": [
-          "Python",
-          "FastAPI",
-          "WebSockets",
-          "Android ADB",
-          "Kotlin"
-        ],
-        "tier": "catalog",
-        "featured": false,
-        "flagship": false,
-        "projectOrigin": "original",
-        "projectStatus": "released",
-        "personalContribution": "Built FastAPI WebSocket server, desktop laser overlay, anti-double-jump key debouncing, and companion Android remote APK.",
-        "caseStudyPath": "/projects/ppt-controller/",
-        "repositoryUrl": "https://github.com/Adrian463588/PPTController",
-        "releaseUrl": "https://github.com/Adrian463588/PPTController/releases/tag/v1.3.3",
-        "updatedAt": "2026-10-08"
-      },
-      {
         "id": "video-editor-free",
         "slug": "video-editor-free",
         "title": "VideoEditorFree",
@@ -1319,84 +1566,6 @@
         "repositoryUrl": "https://github.com/Adrian463588/VideoEditorFree",
         "releaseUrl": "https://github.com/Adrian463588/VideoEditorFree/releases/tag/v0.1.0",
         "updatedAt": "2026-08-27"
-      },
-      {
-        "id": "signal-booster",
-        "slug": "signal-booster",
-        "title": "SignalBooster",
-        "subtitle": "Android Connectivity Diagnostics, QoE Probe & Privacy Resilience",
-        "summary": "Android connectivity diagnostics app for monitoring network quality and signal performance.",
-        "description": "Local-first network diagnostics suite offering live QoE probes, crowd-band analysis, Shizuku capability inspection, and DevSecOps CI checks.",
-        "category": "Android & Mobile Development",
-        "technologies": [
-          "Kotlin",
-          "Jetpack Compose",
-          "Hilt",
-          "Shizuku",
-          "DevSecOps CI"
-        ],
-        "tier": "catalog",
-        "featured": false,
-        "flagship": false,
-        "projectOrigin": "original",
-        "projectStatus": "active",
-        "personalContribution": "Implemented Clean Architecture layers, Hilt DI, telephony/Wi-Fi telemetry probes, and DevSecOps Git hooks & GitHub Actions CI.",
-        "caseStudyPath": "/projects/signal-booster/",
-        "repositoryUrl": "https://github.com/Adrian463588/SignalBooster",
-        "updatedAt": "2026-08-19"
-      },
-      {
-        "id": "notif-plus",
-        "slug": "notif-plus",
-        "title": "NotifPlus",
-        "subtitle": "Zero-Internet Privacy-First Notification History Archiver",
-        "summary": "Offline Android app for saving and organizing notification history locally.",
-        "description": "Privacy-respecting local notification logger and media archiver enforcing zero-internet manifest guarantees and automated DevSecOps scanning.",
-        "category": "Android & Mobile Development",
-        "technologies": [
-          "Kotlin",
-          "Jetpack Compose",
-          "Room",
-          "Hilt",
-          "Material 3",
-          "DevSecOps"
-        ],
-        "tier": "catalog",
-        "featured": false,
-        "flagship": false,
-        "projectOrigin": "original",
-        "projectStatus": "active",
-        "personalContribution": "Built NotificationListenerService persistence in Room, per-app filter rules, Hilt DI graph, and DevSecOps security workflow.",
-        "caseStudyPath": "/projects/notif-plus/",
-        "repositoryUrl": "https://github.com/Adrian463588/NotifPlus",
-        "updatedAt": "2026-08-17"
-      },
-      {
-        "id": "techno-loyalty-program",
-        "slug": "techno-loyalty-program",
-        "title": "Employee Loyalty Program Platform",
-        "subtitle": "Token & Reward Management Monorepo (Next.js, Express, Prisma, PostgreSQL)",
-        "summary": "Role-based employee loyalty platform built for managing shift tokens, audit logs, and reward redemptions across Optel and Techno divisions.",
-        "description": "Full-stack monorepo pairing a Next.js + NextAuth frontend with an Express + Prisma + PostgreSQL API, Cypress E2E test suite, and deployment CI.",
-        "category": "Frontend & Web Development",
-        "technologies": [
-          "Next.js",
-          "TypeScript",
-          "Express",
-          "Prisma",
-          "PostgreSQL",
-          "Cypress"
-        ],
-        "tier": "catalog",
-        "featured": false,
-        "flagship": false,
-        "projectOrigin": "bootcamp",
-        "projectStatus": "completed",
-        "personalContribution": "Built Next.js frontend workflows, Express/Prisma API endpoints, TSV/XLSX template import handling, and Cypress test coverage.",
-        "resultsAndLimitations": "Temporary sslip.io preview endpoint from development is no longer active; source repository and architecture specs remain public.",
-        "caseStudyPath": "/projects/techno-loyalty-program/",
-        "repositoryUrl": "https://github.com/Adrian463588/TechnoLoyaltyProgram",
-        "updatedAt": "2026-08-15"
       },
       {
         "id": "credit-risk-mlops",
@@ -1502,33 +1671,6 @@
         "caseStudyPath": "/projects/experiment-controller-web/",
         "repositoryUrl": "https://github.com/Adrian463588/CollectDataPPGECGWEB",
         "updatedAt": "2026-06-07"
-      },
-      {
-        "id": "znl-kost-putri",
-        "slug": "znl-kost-putri",
-        "title": "ZNL Kost Putri Landing Page",
-        "subtitle": "Next.js 16 + shadcn/ui + Vitest Production Property Showcase",
-        "summary": "Fast, responsive Next.js 16 landing page for residential housing in Yogyakarta built with React 19, Tailwind CSS v4, shadcn/ui, Biome, Vitest, and CI.",
-        "description": "Conversion-focused web showcase highlighting room galleries, facility specs, map integration, and direct WhatsApp inquiry links.",
-        "category": "Frontend & Web Development",
-        "technologies": [
-          "Next.js 16",
-          "React 19",
-          "TypeScript",
-          "Tailwind CSS",
-          "shadcn/ui",
-          "Vitest"
-        ],
-        "tier": "catalog",
-        "featured": false,
-        "flagship": false,
-        "projectOrigin": "original",
-        "projectStatus": "released",
-        "personalContribution": "Designed and implemented modular Next.js App Router architecture, Biome + ESLint quality checks, Vitest tests, and CI deployment.",
-        "caseStudyPath": "/projects/znl-kost-putri/",
-        "repositoryUrl": "https://github.com/Adrian463588/ZNLKostPutri",
-        "demoUrl": "https://znlkostputri.edgeone.dev/",
-        "updatedAt": "2026-06-04"
       },
       {
         "id": "forum-api",
@@ -2538,7 +2680,7 @@
       "resultsAndLimitations": "This project is an experimental research prototype for stress monitoring and decision support, not a medical diagnostic tool. Phone v0.1.5 and Watch v0.1.1 are internal debug previews; full-channel Watch acceptance remains partial due to diagnostic Red timestamp conflicts, and AI+ local corpus/web citations are not clinically validated.",
       "caseStudyPath": "/projects/android-stress-detection/",
       "repositoryUrl": "https://github.com/Adrian463588/android-stress-detection",
-      "updatedAt": "2026-11-15"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "quran-plus",
@@ -2577,7 +2719,7 @@
       "caseStudyPath": "/projects/quran-plus/",
       "repositoryUrl": "https://github.com/Adrian463588/QuranPlus",
       "releaseUrl": "https://github.com/Adrian463588/QuranPlus/releases/tag/v1.0.13",
-      "updatedAt": "2026-11-21"
+      "updatedAt": "2026-12-05"
     },
     {
       "id": "coffee-creator",
@@ -2604,7 +2746,7 @@
       "caseStudyPath": "/projects/coffee-creator/",
       "repositoryUrl": "https://github.com/Adrian463588/coffee-creator",
       "releaseUrl": "https://github.com/Adrian463588/coffee-creator/releases/tag/v1.14.7",
-      "updatedAt": "2026-11-14"
+      "updatedAt": "2026-12-05"
     },
     {
       "id": "adzan-plus",
@@ -2635,7 +2777,7 @@
       "caseStudyPath": "/projects/adzan-plus/",
       "repositoryUrl": "https://github.com/Adrian463588/AdzanPlus",
       "releaseUrl": "https://github.com/Adrian463588/AdzanPlus/releases/tag/v2.2.1",
-      "updatedAt": "2026-11-14"
+      "updatedAt": "2026-12-05"
     },
     {
       "id": "parfum-creator",
@@ -2674,7 +2816,7 @@
       "caseStudyPath": "/projects/parfum-creator/",
       "repositoryUrl": "https://github.com/Adrian463588/ParfumCreator",
       "releaseUrl": "https://github.com/Adrian463588/ParfumCreator/releases/tag/v1.3.1",
-      "updatedAt": "2026-11-25"
+      "updatedAt": "2026-12-05"
     },
     {
       "id": "automate-plus",
@@ -2713,7 +2855,7 @@
       "caseStudyPath": "/projects/automate-plus/",
       "repositoryUrl": "https://github.com/Adrian463588/AutomatePlus",
       "releaseUrl": "https://github.com/Adrian463588/AutomatePlus/releases/tag/v1.7.1",
-      "updatedAt": "2026-10-13"
+      "updatedAt": "2026-11-30"
     },
     {
       "id": "dual-vm-observability-stack",
@@ -2774,7 +2916,7 @@
       "caseStudyPath": "/projects/chat-buddy/",
       "repositoryUrl": "https://github.com/Adrian463588/ChatBuddy",
       "releaseUrl": "https://github.com/Adrian463588/ChatBuddy/releases/tag/v0.2.0",
-      "updatedAt": "2026-09-22"
+      "updatedAt": "2026-12-05"
     },
     {
       "id": "english-prep-ai",
@@ -2811,7 +2953,7 @@
       "caseStudyPath": "/projects/english-prep-ai/",
       "repositoryUrl": "https://github.com/Adrian463588/EnglishPrepAI",
       "releaseUrl": "https://github.com/Adrian463588/EnglishPrepAI/releases/tag/v1.2.0",
-      "updatedAt": "2026-11-17"
+      "updatedAt": "2026-12-06"
     },
     {
       "id": "med-bot",
@@ -2841,7 +2983,7 @@
       "resultsAndLimitations": "Informational health companion only; explicitly bounded against autonomous clinical diagnosis.",
       "caseStudyPath": "/projects/med-bot/",
       "repositoryUrl": "https://github.com/Adrian463588/MedBot",
-      "updatedAt": "2026-08-27"
+      "updatedAt": "2026-12-05"
     },
     {
       "id": "hsk1-vocabulary-master",
@@ -2895,30 +3037,89 @@
       "updatedAt": "2026-05-13"
     },
     {
-      "id": "auu-ahh-cafe-menu",
-      "slug": "auu-ahh-cafe-menu",
-      "title": "AUU AHH Cafe — DevSecOps & SRE Portfolio",
-      "subtitle": "Hardened Next.js CI/CD, Secret Scanning & Operations Runbooks",
-      "summary": "Next.js 16 + TypeScript static application demonstrating hardened GitHub Actions CI with Gitleaks, dependency auditing, SHA-pinned actions, Playwright/axe gates, and SRE runbooks.",
-      "description": "Reference DevSecOps repository combining strict supply-chain controls (SHA-pinned workflows, read-only permissions, Gitleaks history scanning) with automated browser accessibility and static artifact integrity.",
-      "category": "DevOps & DevSecOps",
+      "id": "market-plus",
+      "slug": "market-plus",
+      "title": "Market Plus",
+      "subtitle": "Local-First Multi-Asset Market Intelligence & Quantitative Research Workstation",
+      "summary": "Local-first market intelligence and research journal workstation combining a shared Rust engine, SQLite WAL storage, Tauri 2 desktop charts, and Android KMP Compose screens.",
+      "description": "Cross-platform market research workspace across Windows (Tauri 2 + React + TradingView Lightweight Charts) and Android (Kotlin Multiplatform + Jetpack Compose), supporting causal walk-forward strategy backtesting and immutable SQLite recommendation logging without brokerage order execution.",
+      "category": "Finance & FinTech",
       "technologies": [
-        "Next.js 16",
+        "Rust",
+        "Tauri 2",
+        "Kotlin Multiplatform",
+        "Jetpack Compose",
+        "SQLite",
+        "UniFFI",
+        "TypeScript"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "released",
+      "personalContribution": "Built the shared Rust analytical engine with point-in-time SQLite WAL storage, UniFFI mobile bindings, Tauri 2 desktop workbench, Android KMP/Compose screens, and API permission guardrails rejecting trade/withdrawal keys.",
+      "caseStudyPath": "/projects/market-plus/",
+      "repositoryUrl": "https://github.com/Adrian463588/market-plus",
+      "releaseUrl": "https://github.com/Adrian463588/market-plus/releases/tag/v2.5.0",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "genomeplus",
+      "slug": "genomeplus",
+      "title": "GenomePlus",
+      "subtitle": "Offline-First Windows Bioinformatics & Predictive Breeding Workbench",
+      "summary": "Offline Windows x64 bioinformatics and quantitative breeding workstation built with Rust (Edition 2024), Tauri v2, SeaORM/SQLite FTS5, GRM/GBLUP math, and optional local Ollama integration.",
+      "description": "Local research workbench unifying sequencing quality control, variant/chromosome browsing, sparse single-cell exploration, and relationship-matrix GBLUP estimation inside a checksummed SQLite workspace without uploading sequence files to external servers.",
+      "category": "Research & Academic Projects",
+      "technologies": [
+        "Rust",
+        "Tauri 2",
+        "React",
         "TypeScript",
-        "GitHub Actions",
-        "Gitleaks",
-        "Playwright",
-        "axe-core"
+        "SQLite FTS5",
+        "SeaORM",
+        "Ollama"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "released",
+      "personalContribution": "Architected the Rust/Tauri v2 desktop runtime, SeaORM SQLite WAL/FTS5 persistence, GRM/GBLUP quantitative genetics engine, and hidden Windows subprocess lifecycle management.",
+      "resultsAndLimitations": "Strictly research use only; not a medical device and never intended for clinical diagnosis or prescriptive treatment decisions.",
+      "caseStudyPath": "/projects/genomeplus/",
+      "repositoryUrl": "https://github.com/Adrian463588/genomeplus",
+      "releaseUrl": "https://github.com/Adrian463588/genomeplus/releases/tag/v0.2.1",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "shield-plus",
+      "slug": "shield-plus",
+      "title": "ShieldPlus",
+      "subtitle": "Experimental Local-First Windows Endpoint Security Companion",
+      "summary": "Open-source Windows 10/11 endpoint security companion built with Rust, Tauri v2, and React to run alongside Microsoft Defender and Windows Firewall.",
+      "description": "GPL-3.0 desktop security workbench exploring local-first file inspection, safeguard feeds, and Windows service lifecycle telemetry without mandatory cloud uploads.",
+      "category": "Cybersecurity",
+      "technologies": [
+        "Rust",
+        "Tauri 2",
+        "React",
+        "TypeScript",
+        "Windows 11",
+        "DevSecOps"
       ],
       "tier": "catalog",
       "featured": false,
       "flagship": false,
       "projectOrigin": "original",
       "projectStatus": "active",
-      "personalContribution": "Built the static menu application alongside hardened CI security gates, supply-chain checksum checks, Playwright/axe tests, and SRE runbooks.",
-      "caseStudyPath": "/projects/auu-ahh-cafe-menu/",
-      "repositoryUrl": "https://github.com/Adrian463588/auu-ahh-cafe-menu",
-      "updatedAt": "2026-11-25"
+      "personalContribution": "Built Rust scan/service core, Tauri v2 desktop dashboard, GitHub Actions CI verification, and alpha Windows x64 installer packaging.",
+      "resultsAndLimitations": "Experimental alpha source preview (v0.1.0-alpha.7); designed to inspect endpoint telemetry alongside native OS protections, not as a replacement for production antivirus.",
+      "caseStudyPath": "/projects/shield-plus/",
+      "repositoryUrl": "https://github.com/Adrian463588/ShieldPlus",
+      "releaseUrl": "https://github.com/Adrian463588/ShieldPlus/releases/tag/v0.1.0-alpha.7",
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "demo-evershop-cypress",
@@ -2944,7 +3145,221 @@
       "personalContribution": "Implemented POM selectors, custom Cypress commands, auth/checkout/product specs, Jenkinsfile pipeline, and nightly CI schedules.",
       "caseStudyPath": "/projects/demo-evershop-cypress/",
       "repositoryUrl": "https://github.com/Adrian463588/DemoEvershopCypress",
-      "updatedAt": "2026-11-25"
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "financeplus-indonesia",
+      "slug": "financeplus-indonesia",
+      "title": "FinancePlus Indonesia",
+      "subtitle": "Offline Double-Entry Accounting & Local OCR for Windows and Android",
+      "summary": "Offline Indonesian personal and small-business double-entry accounting app pairing a shared Rust core via UniFFI with Windows Iced/desktop and Android Jetpack Compose UIs.",
+      "description": "Privacy-first financial ledger managing income, expenses, budgets, receivables/payables, local receipt OCR, and financial statements locally in SQLite without cloud accounts or subscriptions.",
+      "category": "Finance & FinTech",
+      "technologies": [
+        "Kotlin",
+        "Rust",
+        "UniFFI",
+        "Jetpack Compose",
+        "Iced",
+        "SQLite",
+        "OCR"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "released",
+      "personalContribution": "Built the double-entry Rust accounting core, UniFFI Android bridge, Windows desktop installer, Android Material 3 application, and automated DevSecOps release pipeline.",
+      "caseStudyPath": "/projects/financeplus-indonesia/",
+      "repositoryUrl": "https://github.com/Adrian463588/financeplus-indonesia",
+      "releaseUrl": "https://github.com/Adrian463588/financeplus-indonesia/releases/tag/v0.3.0",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "remote-plus",
+      "slug": "remote-plus",
+      "title": "RemotePlus",
+      "subtitle": "Offline Android Universal IR Remote, Local Tuya LAN Hub & On-Device AI",
+      "summary": "Offline-first Android universal IR remote and local Wi-Fi smart home controller pairing a native Rust core with Jetpack Compose, energy monitoring, and optional local Gemma 4 E2B IT assistant.",
+      "description": "GPL-3.0 local-first home automation app supporting 12,124 offline infrared profiles, 20 stateful AC engines, 9,097 Tuya LAN schemas over Wi-Fi without cloud accounts, and bilingual ID/EN command parsing.",
+      "category": "Android & Mobile Development",
+      "technologies": [
+        "Kotlin",
+        "Rust",
+        "Jetpack Compose",
+        "LiteRT-LM",
+        "Gemma 4",
+        "Tuya LAN",
+        "Infrared"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "released",
+      "personalContribution": "Developed stateful IR transmitter engines, local Tuya LAN device discovery/control, native Rust signal core, and offline bilingual command parser with optional Gemma 4 LiteRT-LM integration.",
+      "caseStudyPath": "/projects/remote-plus/",
+      "repositoryUrl": "https://github.com/Adrian463588/RemotePlus",
+      "releaseUrl": "https://github.com/Adrian463588/RemotePlus/releases/tag/v0.7.0",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "tab-sign-screen-sharing",
+      "slug": "tab-sign-screen-sharing",
+      "title": "TabSign — ScreenSharing & S-Pen Input",
+      "subtitle": "Low-Latency Windows Mirroring, W3C Pointer Injection & scrcpy",
+      "summary": "Bidirectional Windows–Android tablet bridge streaming live screens over binary WebSockets so Samsung S-Pen stylus strokes map to Win32 SendInput digital signatures.",
+      "description": "FastAPI + WebSockets + Win32 SendInput systems tool enabling natural stylus signing on web PDFs/forms alongside automated scrcpy Android-to-Windows mirroring.",
+      "category": "Desktop & Systems Engineering",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "WebSockets",
+        "Win32 API",
+        "scrcpy",
+        "W3C Pointer Events"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "released",
+      "personalContribution": "Built screen capture streamer, Win32 SendInput pointer injector with palm rejection and click deadzone filter, scrcpy lifecycle manager, and v1.5.0 release.",
+      "caseStudyPath": "/projects/tab-sign-screen-sharing/",
+      "repositoryUrl": "https://github.com/Adrian463588/ScreenSharingWindowsInput",
+      "releaseUrl": "https://github.com/Adrian463588/ScreenSharingWindowsInput/releases/tag/v1.5.0",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "ppt-controller",
+      "slug": "ppt-controller",
+      "title": "PPTController",
+      "subtitle": "WebSocket & Android ADB Wireless Presentation Remote + Laser",
+      "summary": "MIT-licensed FastAPI + WebSocket wireless slide presenter and laser pointer controller supporting PowerPoint, Canva, Google Slides, and physical volume-button navigation.",
+      "description": "Sub-15ms LAN presentation remote pairing a Python FastAPI desktop server and transparent screen laser overlay with an Android companion APK (PPTRemote.apk).",
+      "category": "Desktop & Systems Engineering",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "WebSockets",
+        "Android ADB",
+        "Kotlin"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "released",
+      "personalContribution": "Built FastAPI WebSocket server, desktop laser overlay, anti-double-jump key debouncing, and companion Android remote APK.",
+      "caseStudyPath": "/projects/ppt-controller/",
+      "repositoryUrl": "https://github.com/Adrian463588/PPTController",
+      "releaseUrl": "https://github.com/Adrian463588/PPTController/releases/tag/v1.3.3",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "signal-booster",
+      "slug": "signal-booster",
+      "title": "SignalBooster",
+      "subtitle": "Android Connectivity Diagnostics, QoE Probe & Privacy Resilience",
+      "summary": "Android connectivity diagnostics app for monitoring network quality and signal performance.",
+      "description": "Local-first network diagnostics suite offering live QoE probes, crowd-band analysis, Shizuku capability inspection, and DevSecOps CI checks.",
+      "category": "Android & Mobile Development",
+      "technologies": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Hilt",
+        "Shizuku",
+        "DevSecOps CI"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "active",
+      "personalContribution": "Implemented Clean Architecture layers, Hilt DI, telephony/Wi-Fi telemetry probes, and DevSecOps Git hooks & GitHub Actions CI.",
+      "caseStudyPath": "/projects/signal-booster/",
+      "repositoryUrl": "https://github.com/Adrian463588/SignalBooster",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "notif-plus",
+      "slug": "notif-plus",
+      "title": "NotifPlus",
+      "subtitle": "Zero-Internet Privacy-First Notification History Archiver",
+      "summary": "Offline Android app for saving and organizing notification history locally.",
+      "description": "Privacy-respecting local notification logger and media archiver enforcing zero-internet manifest guarantees and automated DevSecOps scanning.",
+      "category": "Android & Mobile Development",
+      "technologies": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Room",
+        "SQLCipher",
+        "Hilt",
+        "Material 3",
+        "DevSecOps"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "active",
+      "personalContribution": "Built NotificationListenerService persistence in Room, per-app filter rules, Hilt DI graph, and DevSecOps security workflow.",
+      "caseStudyPath": "/projects/notif-plus/",
+      "repositoryUrl": "https://github.com/Adrian463588/NotifPlus",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "auu-ahh-cafe-menu",
+      "slug": "auu-ahh-cafe-menu",
+      "title": "AUU AHH Cafe — DevSecOps & SRE Portfolio",
+      "subtitle": "Hardened Next.js CI/CD, Secret Scanning & Operations Runbooks",
+      "summary": "Next.js 16 + TypeScript static application demonstrating hardened GitHub Actions CI with Gitleaks, dependency auditing, SHA-pinned actions, Playwright/axe gates, and SRE runbooks.",
+      "description": "Reference DevSecOps repository combining strict supply-chain controls (SHA-pinned workflows, read-only permissions, Gitleaks history scanning) with automated browser accessibility and static artifact integrity.",
+      "category": "DevOps & DevSecOps",
+      "technologies": [
+        "Next.js 16",
+        "TypeScript",
+        "GitHub Actions",
+        "Gitleaks",
+        "Playwright",
+        "axe-core"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "active",
+      "personalContribution": "Built the static menu application alongside hardened CI security gates, supply-chain checksum checks, Playwright/axe tests, and SRE runbooks.",
+      "caseStudyPath": "/projects/auu-ahh-cafe-menu/",
+      "repositoryUrl": "https://github.com/Adrian463588/auu-ahh-cafe-menu",
+      "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "znl-kost-putri",
+      "slug": "znl-kost-putri",
+      "title": "ZNL Kost Putri Landing Page",
+      "subtitle": "Next.js 16 + shadcn/ui + Vitest Production Property Showcase",
+      "summary": "Fast, responsive Next.js 16 landing page for residential housing in Yogyakarta built with React 19, Tailwind CSS v4, shadcn/ui, Biome, Vitest, and CI.",
+      "description": "Conversion-focused web showcase highlighting room galleries, facility specs, map integration, and direct WhatsApp inquiry links.",
+      "category": "Frontend & Web Development",
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Vitest"
+      ],
+      "tier": "catalog",
+      "featured": false,
+      "flagship": false,
+      "projectOrigin": "original",
+      "projectStatus": "released",
+      "personalContribution": "Designed and implemented modular Next.js App Router architecture, Biome + ESLint quality checks, Vitest tests, and CI deployment.",
+      "caseStudyPath": "/projects/znl-kost-putri/",
+      "repositoryUrl": "https://github.com/Adrian463588/ZNLKostPutri",
+      "demoUrl": "https://znlkostputri.edgeone.dev/",
+      "updatedAt": "2026-11-26"
     },
     {
       "id": "biosignal-stress-pipeline",
@@ -2972,33 +3387,6 @@
       "caseStudyPath": "/projects/biosignal-stress-pipeline/",
       "repositoryUrl": "https://github.com/Adrian463588/biosignal-stress-pipeline",
       "updatedAt": "2026-10-25"
-    },
-    {
-      "id": "tab-sign-screen-sharing",
-      "slug": "tab-sign-screen-sharing",
-      "title": "TabSign — ScreenSharing & S-Pen Input",
-      "subtitle": "Low-Latency Windows Mirroring, W3C Pointer Injection & scrcpy",
-      "summary": "Bidirectional Windows–Android tablet bridge streaming live screens over binary WebSockets so Samsung S-Pen stylus strokes map to Win32 SendInput digital signatures.",
-      "description": "FastAPI + WebSockets + Win32 SendInput systems tool enabling natural stylus signing on web PDFs/forms alongside automated scrcpy Android-to-Windows mirroring.",
-      "category": "Desktop & Systems Engineering",
-      "technologies": [
-        "Python",
-        "FastAPI",
-        "WebSockets",
-        "Win32 API",
-        "scrcpy",
-        "W3C Pointer Events"
-      ],
-      "tier": "catalog",
-      "featured": false,
-      "flagship": false,
-      "projectOrigin": "original",
-      "projectStatus": "released",
-      "personalContribution": "Built screen capture streamer, Win32 SendInput pointer injector with palm rejection and click deadzone filter, scrcpy lifecycle manager, and v1.5.0 release.",
-      "caseStudyPath": "/projects/tab-sign-screen-sharing/",
-      "repositoryUrl": "https://github.com/Adrian463588/ScreenSharingWindowsInput",
-      "releaseUrl": "https://github.com/Adrian463588/ScreenSharingWindowsInput/releases/tag/v1.5.0",
-      "updatedAt": "2026-10-09"
     },
     {
       "id": "ledger-scope",
@@ -3029,32 +3417,6 @@
       "updatedAt": "2026-10-09"
     },
     {
-      "id": "ppt-controller",
-      "slug": "ppt-controller",
-      "title": "PPTController",
-      "subtitle": "WebSocket & Android ADB Wireless Presentation Remote + Laser",
-      "summary": "MIT-licensed FastAPI + WebSocket wireless slide presenter and laser pointer controller supporting PowerPoint, Canva, Google Slides, and physical volume-button navigation.",
-      "description": "Sub-15ms LAN presentation remote pairing a Python FastAPI desktop server and transparent screen laser overlay with an Android companion APK (PPTRemote.apk).",
-      "category": "Desktop & Systems Engineering",
-      "technologies": [
-        "Python",
-        "FastAPI",
-        "WebSockets",
-        "Android ADB",
-        "Kotlin"
-      ],
-      "tier": "catalog",
-      "featured": false,
-      "flagship": false,
-      "projectOrigin": "original",
-      "projectStatus": "released",
-      "personalContribution": "Built FastAPI WebSocket server, desktop laser overlay, anti-double-jump key debouncing, and companion Android remote APK.",
-      "caseStudyPath": "/projects/ppt-controller/",
-      "repositoryUrl": "https://github.com/Adrian463588/PPTController",
-      "releaseUrl": "https://github.com/Adrian463588/PPTController/releases/tag/v1.3.3",
-      "updatedAt": "2026-10-08"
-    },
-    {
       "id": "video-editor-free",
       "slug": "video-editor-free",
       "title": "VideoEditorFree",
@@ -3081,57 +3443,6 @@
       "repositoryUrl": "https://github.com/Adrian463588/VideoEditorFree",
       "releaseUrl": "https://github.com/Adrian463588/VideoEditorFree/releases/tag/v0.1.0",
       "updatedAt": "2026-08-27"
-    },
-    {
-      "id": "signal-booster",
-      "slug": "signal-booster",
-      "title": "SignalBooster",
-      "subtitle": "Android Connectivity Diagnostics, QoE Probe & Privacy Resilience",
-      "summary": "Android connectivity diagnostics app for monitoring network quality and signal performance.",
-      "description": "Local-first network diagnostics suite offering live QoE probes, crowd-band analysis, Shizuku capability inspection, and DevSecOps CI checks.",
-      "category": "Android & Mobile Development",
-      "technologies": [
-        "Kotlin",
-        "Jetpack Compose",
-        "Hilt",
-        "Shizuku",
-        "DevSecOps CI"
-      ],
-      "tier": "catalog",
-      "featured": false,
-      "flagship": false,
-      "projectOrigin": "original",
-      "projectStatus": "active",
-      "personalContribution": "Implemented Clean Architecture layers, Hilt DI, telephony/Wi-Fi telemetry probes, and DevSecOps Git hooks & GitHub Actions CI.",
-      "caseStudyPath": "/projects/signal-booster/",
-      "repositoryUrl": "https://github.com/Adrian463588/SignalBooster",
-      "updatedAt": "2026-08-19"
-    },
-    {
-      "id": "notif-plus",
-      "slug": "notif-plus",
-      "title": "NotifPlus",
-      "subtitle": "Zero-Internet Privacy-First Notification History Archiver",
-      "summary": "Offline Android app for saving and organizing notification history locally.",
-      "description": "Privacy-respecting local notification logger and media archiver enforcing zero-internet manifest guarantees and automated DevSecOps scanning.",
-      "category": "Android & Mobile Development",
-      "technologies": [
-        "Kotlin",
-        "Jetpack Compose",
-        "Room",
-        "Hilt",
-        "Material 3",
-        "DevSecOps"
-      ],
-      "tier": "catalog",
-      "featured": false,
-      "flagship": false,
-      "projectOrigin": "original",
-      "projectStatus": "active",
-      "personalContribution": "Built NotificationListenerService persistence in Room, per-app filter rules, Hilt DI graph, and DevSecOps security workflow.",
-      "caseStudyPath": "/projects/notif-plus/",
-      "repositoryUrl": "https://github.com/Adrian463588/NotifPlus",
-      "updatedAt": "2026-08-17"
     },
     {
       "id": "credit-risk-mlops",
@@ -3237,33 +3548,6 @@
       "caseStudyPath": "/projects/experiment-controller-web/",
       "repositoryUrl": "https://github.com/Adrian463588/CollectDataPPGECGWEB",
       "updatedAt": "2026-06-07"
-    },
-    {
-      "id": "znl-kost-putri",
-      "slug": "znl-kost-putri",
-      "title": "ZNL Kost Putri Landing Page",
-      "subtitle": "Next.js 16 + shadcn/ui + Vitest Production Property Showcase",
-      "summary": "Fast, responsive Next.js 16 landing page for residential housing in Yogyakarta built with React 19, Tailwind CSS v4, shadcn/ui, Biome, Vitest, and CI.",
-      "description": "Conversion-focused web showcase highlighting room galleries, facility specs, map integration, and direct WhatsApp inquiry links.",
-      "category": "Frontend & Web Development",
-      "technologies": [
-        "Next.js 16",
-        "React 19",
-        "TypeScript",
-        "Tailwind CSS",
-        "shadcn/ui",
-        "Vitest"
-      ],
-      "tier": "catalog",
-      "featured": false,
-      "flagship": false,
-      "projectOrigin": "original",
-      "projectStatus": "released",
-      "personalContribution": "Designed and implemented modular Next.js App Router architecture, Biome + ESLint quality checks, Vitest tests, and CI deployment.",
-      "caseStudyPath": "/projects/znl-kost-putri/",
-      "repositoryUrl": "https://github.com/Adrian463588/ZNLKostPutri",
-      "demoUrl": "https://znlkostputri.edgeone.dev/",
-      "updatedAt": "2026-06-04"
     },
     {
       "id": "forum-api",
@@ -3594,6 +3878,27 @@
       "kind": "guide",
       "summary": "In the Android Stress Detection architecture, a Wear OS watch streams single-channel Green and IR PPG waveforms to an Android phone for local feature extraction and inference (run 20260916T132736Z), while ECG serves strictly as offline research ground-truth validation inside the training pipeline—never as an app runtime input.",
       "path": "/resources/ppg-watch-stress-detection-android-architecture/"
+    },
+    {
+      "slug": "local-rag-on-device-android-architecture",
+      "title": "Local RAG & On-Device AI Architecture for Android",
+      "kind": "guide",
+      "summary": "Running document retrieval and quantized models directly on Android pairs bounded streaming parsers with local vector search (sqlite-vec or Room exact-cosine fallback), fail-closed SHA-256 model checks, and strict manifest permission boundaries such as omitting INTERNET where zero network calls are expected.",
+      "path": "/resources/local-rag-on-device-android-architecture/"
+    },
+    {
+      "slug": "rust-tauri-kmp-offline-workstation-architecture",
+      "title": "Shared Rust Cores for Tauri v2, Iced & Kotlin Multiplatform",
+      "kind": "guide",
+      "summary": "Placing domain calculations, SQLite WAL migrations, and security invariants in a single Rust core allows Windows desktop shells (Tauri v2 or Iced) and Android apps (Kotlin Multiplatform / Jetpack Compose via UniFFI) to execute identical logic offline without duplicating business rules.",
+      "path": "/resources/rust-tauri-kmp-offline-workstation-architecture/"
+    },
+    {
+      "slug": "offline-first-engineering-glossary",
+      "title": "Offline-First Engineering Glossary: WAL, UniFFI, sqlite-vec & SessionIR",
+      "kind": "guide",
+      "summary": "A concise technical glossary explaining the storage engines, cross-language FFI bridges, vector indexes, and verification schemas shared across this portfolio's Windows workstations and offline-first Android applications.",
+      "path": "/resources/offline-first-engineering-glossary/"
     }
   ],
   "presetFaq": [
@@ -3986,8 +4291,8 @@
   "sourceRegistry": {
     "githubSync": {
       "username": "Adrian463588",
-      "syncedAt": "2026-11-25T15:54:10.655Z",
-      "totalPublicRepos": 79
+      "syncedAt": "2026-12-07T12:10:34.148Z",
+      "totalPublicRepos": 84
     },
     "cvSourcesSanitized": [
       "CV ATS Adrian QA - 2025.pdf (phone redacted)",
@@ -4027,21 +4332,26 @@
       "/projects/med-bot/",
       "/projects/hsk1-vocabulary-master/",
       "/projects/gke-terraform-hpa-autoscaling/",
-      "/projects/auu-ahh-cafe-menu/",
+      "/projects/market-plus/",
+      "/projects/genomeplus/",
+      "/projects/shield-plus/",
       "/projects/demo-evershop-cypress/",
-      "/projects/biosignal-stress-pipeline/",
+      "/projects/financeplus-indonesia/",
+      "/projects/remote-plus/",
       "/projects/tab-sign-screen-sharing/",
-      "/projects/ledger-scope/",
       "/projects/ppt-controller/",
-      "/projects/video-editor-free/",
       "/projects/signal-booster/",
       "/projects/notif-plus/",
+      "/projects/auu-ahh-cafe-menu/",
       "/projects/techno-loyalty-program/",
+      "/projects/znl-kost-putri/",
+      "/projects/biosignal-stress-pipeline/",
+      "/projects/ledger-scope/",
+      "/projects/video-editor-free/",
       "/projects/credit-risk-mlops/",
       "/projects/sistem-pos-analytics/",
       "/projects/collect-bfm-srq/",
       "/projects/experiment-controller-web/",
-      "/projects/znl-kost-putri/",
       "/projects/forum-api/",
       "/projects/saucedemo-cypress-bdd-jenkins/",
       "/projects/plsql-learn/",
@@ -4092,7 +4402,10 @@
       "/resources/playwright-vs-cypress-cicd-tradeoffs/",
       "/resources/beanconqueror-and-filtru-alternatives-android/",
       "/resources/quran-plus-vs-quran-com-muslim-pro-tarteel/",
-      "/resources/ppg-watch-stress-detection-android-architecture/"
+      "/resources/ppg-watch-stress-detection-android-architecture/",
+      "/resources/local-rag-on-device-android-architecture/",
+      "/resources/rust-tauri-kmp-offline-workstation-architecture/",
+      "/resources/offline-first-engineering-glossary/"
     ],
     "externalUrls": [
       "https://adriansyahabidin.vercel.app",
@@ -4122,25 +4435,35 @@
       "https://github.com/Adrian463588/hsk1vocab",
       "https://hsk1vocab.edgeone.dev/",
       "https://github.com/Adrian463588/Task12ManageKubernetesAutoscallingKubernetes",
-      "https://github.com/Adrian463588/auu-ahh-cafe-menu",
+      "https://github.com/Adrian463588/market-plus",
+      "https://github.com/Adrian463588/market-plus/releases/tag/v2.5.0",
+      "https://github.com/Adrian463588/genomeplus",
+      "https://github.com/Adrian463588/genomeplus/releases/tag/v0.2.1",
+      "https://github.com/Adrian463588/ShieldPlus",
+      "https://github.com/Adrian463588/ShieldPlus/releases/tag/v0.1.0-alpha.7",
       "https://github.com/Adrian463588/DemoEvershopCypress",
-      "https://github.com/Adrian463588/biosignal-stress-pipeline",
+      "https://github.com/Adrian463588/financeplus-indonesia",
+      "https://github.com/Adrian463588/financeplus-indonesia/releases/tag/v0.3.0",
+      "https://github.com/Adrian463588/RemotePlus",
+      "https://github.com/Adrian463588/RemotePlus/releases/tag/v0.7.0",
       "https://github.com/Adrian463588/ScreenSharingWindowsInput",
       "https://github.com/Adrian463588/ScreenSharingWindowsInput/releases/tag/v1.5.0",
-      "https://github.com/Adrian463588/LedgerScope",
       "https://github.com/Adrian463588/PPTController",
       "https://github.com/Adrian463588/PPTController/releases/tag/v1.3.3",
-      "https://github.com/Adrian463588/VideoEditorFree",
-      "https://github.com/Adrian463588/VideoEditorFree/releases/tag/v0.1.0",
       "https://github.com/Adrian463588/SignalBooster",
       "https://github.com/Adrian463588/NotifPlus",
+      "https://github.com/Adrian463588/auu-ahh-cafe-menu",
       "https://github.com/Adrian463588/TechnoLoyaltyProgram",
+      "https://github.com/Adrian463588/ZNLKostPutri",
+      "https://znlkostputri.edgeone.dev/",
+      "https://github.com/Adrian463588/biosignal-stress-pipeline",
+      "https://github.com/Adrian463588/LedgerScope",
+      "https://github.com/Adrian463588/VideoEditorFree",
+      "https://github.com/Adrian463588/VideoEditorFree/releases/tag/v0.1.0",
       "https://github.com/Adrian463588/CreditRiskPrediction",
       "https://github.com/Adrian463588/SistemPOS",
       "https://github.com/Adrian463588/CollectQuestionaireBFMSRQ",
       "https://github.com/Adrian463588/CollectDataPPGECGWEB",
-      "https://github.com/Adrian463588/ZNLKostPutri",
-      "https://znlkostputri.edgeone.dev/",
       "https://github.com/Adrian463588/ForumAPI",
       "https://github.com/Adrian463588/SauceDemoJerkins",
       "https://github.com/Adrian463588/plsqllearn",

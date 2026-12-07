@@ -8,6 +8,7 @@ import {
   canonicalPath,
   canonicalUrl,
   selectRelatedProjects,
+  serializeJsonLd,
 } from "@/lib/seo";
 import { getResourcesForProject } from "@/lib/seo-resources";
 import { CaseStudyDetail } from "@/components/projects/CaseStudyDetail";
@@ -106,7 +107,7 @@ export default async function ProjectCaseStudyPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
       <CaseStudyDetail
         project={project}

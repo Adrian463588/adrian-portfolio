@@ -1,9 +1,50 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Github, GitFork } from "lucide-react";
 import type { Project } from "@/types";
 import { getProjectActions } from "@/lib/projects";
 import { ResilientImage } from "@/components/ui/ResilientImage";
 import { TiltSurface } from "@/components/ui/TiltSurface";
+
+function ProjectCardLink({
+  detailUrl,
+  repoUrl,
+  className,
+  dataCursor,
+  children,
+}: {
+  detailUrl?: string;
+  repoUrl?: string;
+  className?: string;
+  dataCursor?: string;
+  children: ReactNode;
+}) {
+  if (detailUrl) {
+    return (
+      <Link href={detailUrl} prefetch={false} data-cursor={dataCursor} className={className}>
+        {children}
+      </Link>
+    );
+  }
+  if (repoUrl) {
+    return (
+      <a
+        href={repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cursor={dataCursor}
+        className={className}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href="/projects/" prefetch={false} data-cursor={dataCursor} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 interface ProjectCardProps {
   project: Project;
@@ -27,10 +68,10 @@ export function ProjectCard({
       <article className="group flex h-full min-w-0 flex-col justify-between border-t border-white/10 pt-5 transition-colors hover:border-[#65C8F5]/55">
         <div className="min-w-0 space-y-4">
           {leadShot ? (
-            <Link
-              href={actions.detailUrl ?? "/projects/"}
-              prefetch={false}
-              data-cursor="work"
+            <ProjectCardLink
+              detailUrl={actions.detailUrl}
+              repoUrl={actions.repoUrl}
+              dataCursor="work"
               className="editorial-image-wrap block overflow-hidden bg-[#15171C]"
             >
               <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[#101217]">
@@ -50,12 +91,12 @@ export function ProjectCard({
                   }
                 />
               </div>
-            </Link>
+            </ProjectCardLink>
           ) : (
-            <Link
-              href={actions.detailUrl ?? "/projects/"}
-              prefetch={false}
-              data-cursor="work"
+            <ProjectCardLink
+              detailUrl={actions.detailUrl}
+              repoUrl={actions.repoUrl}
+              dataCursor="work"
               className="flex aspect-[16/10] flex-col justify-between border border-white/10 bg-[#15171C]/70 px-5 py-5 transition-colors hover:border-white/25"
             >
               <div className="flex items-center justify-between gap-2 text-xs text-[#A7ADB7]">
@@ -68,13 +109,15 @@ export function ProjectCard({
                 {project.subtitle || project.category}
               </p>
               <p className="text-xs text-[#65C8F5]">
-                {project.visibility === "private-summary"
-                  ? "Private Repository · Overview"
-                  : project.projectOrigin === "fork"
-                    ? "Fork · Extended"
-                    : "Source Repository"}
+                {!actions.detailUrl && actions.repoUrl
+                  ? "GitHub Repository"
+                  : project.visibility === "private-summary"
+                    ? "Private Repository · Overview"
+                    : project.projectOrigin === "fork"
+                      ? "Fork · Extended"
+                      : "Source Repository"}
               </p>
-            </Link>
+            </ProjectCardLink>
           )}
 
           <div className="space-y-2">
@@ -93,13 +136,13 @@ export function ProjectCard({
             </div>
 
             <h3 className="font-display break-words text-lg font-bold tracking-tight text-[#F2F0EC] sm:text-xl">
-              <Link
-                href={`/projects/${project.slug}/`}
-                prefetch={false}
+              <ProjectCardLink
+                detailUrl={actions.detailUrl}
+                repoUrl={actions.repoUrl}
                 className="break-words transition-colors hover:text-[#65C8F5]"
               >
                 {project.title}
-              </Link>
+              </ProjectCardLink>
             </h3>
 
             {project.subtitle && (

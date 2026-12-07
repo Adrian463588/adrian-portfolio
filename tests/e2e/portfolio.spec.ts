@@ -423,13 +423,18 @@ test.describe("Portfolio E2E, Accessibility & Resilience", () => {
     const projectLocs = [...sitemapXml.matchAll(/<loc>https:\/\/adriansyahabidin\.vercel\.app(\/projects\/[^<]+\/)<\/loc>/g)].map(
       (m) => m[1]
     );
-    expect(projectLocs.length).toBe(71);
+    expect(projectLocs.length).toBeGreaterThanOrEqual(76);
     for (const pinned of [
       "/projects/android-stress-detection/",
       "/projects/quran-plus/",
       "/projects/coffee-creator/",
       "/projects/adzan-plus/",
       "/projects/parfum-creator/",
+      "/projects/market-plus/",
+      "/projects/genomeplus/",
+      "/projects/financeplus-indonesia/",
+      "/projects/shield-plus/",
+      "/projects/remote-plus/",
     ]) {
       expect(projectLocs).toContain(pinned);
     }

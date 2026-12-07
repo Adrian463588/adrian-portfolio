@@ -32,13 +32,31 @@ export const TOPIC_CLUSTERS: TopicCluster[] = [
     id: "offline-first-android",
     name: "Offline-First Android & Local RAG Architecture",
     summary:
-      "Local-first Kotlin Multiplatform and Jetpack Compose utilities backed by SQLite FTS5, sqlite-vec, and LiteRT-LM without telemetry or subscription gates.",
-    pillarSlug: "quran-plus-vs-quran-com-muslim-pro-tarteel",
+      "Local-first Kotlin Multiplatform and Jetpack Compose utilities backed by SQLite FTS5, sqlite-vec, SQLCipher, llama.cpp JNI, and LiteRT-LM without mandatory telemetry or subscription gates.",
+    pillarSlug: "local-rag-on-device-android-architecture",
     projectSlugs: [
       "quran-plus",
+      "chat-buddy",
+      "med-bot",
+      "english-prep-ai",
       "adzan-plus",
       "notif-plus",
       "signal-booster",
+      "remote-plus",
+    ],
+  },
+  {
+    id: "local-first-workstations",
+    name: "Local-First Rust, Tauri & Cross-Platform Workstations",
+    summary:
+      "Shared Rust analytical engines bridged over Tauri v2, UniFFI, Iced, and SQLite WAL for offline market research, bioinformatics, double-entry accounting, and endpoint inspection.",
+    pillarSlug: "rust-tauri-kmp-offline-workstation-architecture",
+    projectSlugs: [
+      "market-plus",
+      "genomeplus",
+      "financeplus-indonesia",
+      "shield-plus",
+      "automate-plus",
     ],
   },
   {

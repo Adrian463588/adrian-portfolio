@@ -81,6 +81,7 @@ export interface SeoResourceEntry {
   clusterId: string;
   status: PublicationStatus;
   indexable: boolean;
+  publishedAt?: string;
   reviewedAt: string;
   readingTimeMinutes: number;
   directAnswer: string;
