@@ -62,6 +62,7 @@
   overflow-wrap: anywhere;
   box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.68);
   pointer-events: none;
+  transition-property: none;
   opacity: 0;
   visibility: hidden;
 }

@@ -25,3 +25,12 @@
 - [x] Write `docs/seo/SKILLS_LOCK.md` and `docs/seo/ARCHITECTURE_GITHUB_SYNC_JSONLD.md`; update `README.md` and `CHANGELOG.md`.
 - [x] Run full regression gate (`lint`, `typecheck`, `test`, `build`, `validate:assets`, `seo:report`, Playwright + `axe-core` E2E across responsive viewports & reduced motion, `check:secrets`, `gitleaks`).
 - [x] Capture visual evidence of `/projects/`, `/resources/`, and JSON-LD/JSON endpoints; prepare clean commit, branch push, PR merge, and live Vercel production verification.
+
+## 6. Stabilization & Final Verification (`fix/stabilize-github-sync`)
+- [x] Branch `fix/stabilize-github-sync` created cleanly from `main` (`355a88f`), preserving untracked `docs/Agentic-Development-Prompts/`.
+- [x] Fix reduced-motion `.externalBubble` `transition-property: none` CSS bug in `src/components/avatar/InteractiveAvatar.module.css` and stabilize `tests/e2e/interactive-avatar.spec.ts` scroll-flip polling without weakening geometry assertions.
+- [x] Enforce loopback `NO_PROXY` (`127.0.0.1`, `localhost`) inside `playwright.config.ts` and add `MAX_PAGES = 10` pagination ceiling in `src/lib/github-live.ts`.
+- [x] Expand unit & E2E verification for Schema.org `@graph` node types, `/api/projects.json` (`76`), `/api/resources.json` (`10`), and HTTP `404` / feed / sitemap exclusion of gated drafts.
+- [x] Document local TLS/proxy workarounds in `README.md`, `CHANGELOG.md`, and `docs/seo/SKILLS_LOCK.md`.
+- [x] Run full pipeline (`knowledge:build`, `knowledge:validate`, `validate:assets`, `lint`, `typecheck`, `test`: 18 files / 89 tests, `next build`: 96/96 routes, `seo:validate`, `seo:report`: 89 pages / 1891 links, `interactive-avatar.spec.ts --repeat-each=10`: 10/10, full `playwright test --workers=1`: 74/74, `check:secrets`) with 0 failures.
+- [ ] Commit, push `fix/stabilize-github-sync`, open PR (via `gh` or GitHub web UI), merge cleanly to `main`, and verify live Vercel production routes & JSON feeds.

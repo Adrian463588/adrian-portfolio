@@ -125,3 +125,14 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+## Local Proxy & TLS Troubleshooting
+
+- **Next.js Turbopack Google Fonts TLS:** Behind an outbound proxy or custom CA store on Windows, Turbopack's Rust HTTP client ignores `NODE_EXTRA_CA_CERTS`. Run builds with system TLS certificates enabled:
+  ```powershell
+  $env:NEXT_TURBOPACK_EXPERIMENTAL_USE_SYSTEM_TLS_CERTS='1'
+  npm run build
+  ```
+- **Playwright Loopback Server (`ERR_CONNECTION_REFUSED`):** `playwright.config.ts` binds `next start` explicitly with `-H 127.0.0.1` and appends `127.0.0.1,localhost` to `NO_PROXY` / `no_proxy` so readiness probes do not traverse `http_proxy` / `https_proxy`.
+- **GitHub API Rate Limit:** Set `GITHUB_TOKEN` locally or in server runtime environment variables (never `NEXT_PUBLIC_*`) to exceed the unauthenticated `60 req/hr` GitHub REST limit. Without it or on error, `/projects/` and `/api/projects.json` serve cached data or fall back cleanly to `src/data/github-repositories.json`.
+- **Windows `gh` CLI Behind TLS Proxies:** Go's `crypto/x509` ignores `SSL_CERT_FILE` on Windows. Install the proxy's root CA into the Windows Trusted Root Certification Authorities store, or push the branch via `git` (which reads `GIT_SSL_CAINFO`) and open the PR via the GitHub web UI.

@@ -149,6 +149,7 @@ export function createGitHubCatalogLoader(options: GitHubCatalogLoaderOptions = 
         const allRepos: GitHubRepoSnapshot[] = [];
         let page = 1;
         const perPage = 100;
+        const MAX_PAGES = 10;
         let nextEtag = cachedEtag;
 
         while (true) {
@@ -196,7 +197,7 @@ export function createGitHubCatalogLoader(options: GitHubCatalogLoaderOptions = 
           );
           allRepos.push(...publicBatch.map(mapGitHubApiRepo));
 
-          if (batch.length < perPage) {
+          if (batch.length < perPage || page >= MAX_PAGES) {
             break;
           }
           page += 1;
