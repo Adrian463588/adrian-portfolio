@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-12-07T13:06:35.343Z",
+  "lastUpdated": "2026-12-07T15:30:39.479Z",
   "persona": {
     "assistantName": "Ask Adrian",
     "ownerName": "Adrian Syah Abidin",
@@ -3899,6 +3899,41 @@
       "kind": "guide",
       "summary": "A concise technical glossary explaining the storage engines, cross-language FFI bridges, vector indexes, and verification schemas shared across this portfolio's Windows workstations and offline-first Android applications.",
       "path": "/resources/offline-first-engineering-glossary/"
+    },
+    {
+      "slug": "market-plus-offline-multi-asset-research-workstation",
+      "title": "Market Plus: Offline Multi-Asset Market Intelligence & Backtesting Workstation",
+      "kind": "guide",
+      "summary": "Market Plus (v2.5.0) unifies multi-asset charting, order-flow inspection, walk-forward backtesting, and an append-only recommendation ledger across Windows (Tauri 2 + React + TradingView Lightweight Charts) and Android (Kotlin Multiplatform + Jetpack Compose) atop a shared Rust core and SQLite WAL database without brokerage custody or order execution.",
+      "path": "/resources/market-plus-offline-multi-asset-research-workstation/"
+    },
+    {
+      "slug": "genomeplus-offline-windows-bioinformatics-workbench",
+      "title": "GenomePlus: Offline Windows Bioinformatics & Quantitative Breeding Workbench",
+      "kind": "guide",
+      "summary": "GenomePlus (v0.2.1) keeps sequencing quality control, chromosome/variant browsing, sparse single-cell count exploration, and Genomic Relationship Matrix (GRM / GBLUP) quantitative breeding computations on a single Windows x64 workstation powered by Rust Edition 2024, Tauri v2, SeaORM, SQLite WAL + FTS5, and React 19.",
+      "path": "/resources/genomeplus-offline-windows-bioinformatics-workbench/"
+    },
+    {
+      "slug": "shield-plus-local-first-windows-security-companion",
+      "title": "ShieldPlus: Open-Source Local-First Windows Endpoint Security Companion",
+      "kind": "guide",
+      "summary": "ShieldPlus (GPL-3.0-or-later) is an open-source Windows 10/11 x64 security suite built with Rust, Tauri v2, and React that runs alongside Microsoft Defender and Windows Firewall for local file inspection, canary alerts, feed freshness checks, and background service controls without accounts, VPN bundles, or mandatory cloud uploads.",
+      "path": "/resources/shield-plus-local-first-windows-security-companion/"
+    },
+    {
+      "slug": "financeplus-indonesia-offline-double-entry-accounting",
+      "title": "FinancePlus Indonesia: Offline Double-Entry Accounting for Windows & Android",
+      "kind": "guide",
+      "summary": "FinancePlus Indonesia (v0.3.0) delivers offline double-entry bookkeeping—tracking income, expenses, budgets, receivables/payables, local receipt OCR, and financial statements—using a shared Rust accounting engine compiled for Windows desktop and Android via UniFFI and SQLite with zero cloud accounts or subscriptions.",
+      "path": "/resources/financeplus-indonesia-offline-double-entry-accounting/"
+    },
+    {
+      "slug": "remote-plus-offline-android-ir-remote-tuya-lan-hub",
+      "title": "RemotePlus: Offline Android Universal IR Remote, Tuya LAN Hub & Local AI",
+      "kind": "guide",
+      "summary": "RemotePlus combines a native Rust signal engine and Jetpack Compose Material UI on Android 8.0+ (16 KB page-size ready) to control TVs via 12,124 offline infrared profiles, air conditioners via 20 stateful AC engines, and 9,097 Wi-Fi LAN smart-home device schemas with bilingual Indonesian/English command parsing and optional on-device Gemma 4 E2B IT.",
+      "path": "/resources/remote-plus-offline-android-ir-remote-tuya-lan-hub/"
     }
   ],
   "presetFaq": [
@@ -4405,7 +4440,12 @@
       "/resources/ppg-watch-stress-detection-android-architecture/",
       "/resources/local-rag-on-device-android-architecture/",
       "/resources/rust-tauri-kmp-offline-workstation-architecture/",
-      "/resources/offline-first-engineering-glossary/"
+      "/resources/offline-first-engineering-glossary/",
+      "/resources/market-plus-offline-multi-asset-research-workstation/",
+      "/resources/genomeplus-offline-windows-bioinformatics-workbench/",
+      "/resources/shield-plus-local-first-windows-security-companion/",
+      "/resources/financeplus-indonesia-offline-double-entry-accounting/",
+      "/resources/remote-plus-offline-android-ir-remote-tuya-lan-hub/"
     ],
     "externalUrls": [
       "https://adriansyahabidin.vercel.app",

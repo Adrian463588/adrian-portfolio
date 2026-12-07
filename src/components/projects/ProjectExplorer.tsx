@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import type { Project, ProjectCategory, ProjectTier } from "@/types";
-import type { LiveCatalogSyncMeta } from "@/lib/github-live";
 import {
   filterProjects,
   getAvailableCategories,
@@ -19,13 +18,12 @@ import { useMotion } from "@/context/MotionContext";
 
 interface ProjectExplorerProps {
   items: Project[];
-  syncMeta?: LiveCatalogSyncMeta;
 }
 
 type OriginFilter = "all" | "professional" | "personal" | "academic" | "experiment";
 type ViewMode = "gallery" | "index";
 
-export function ProjectExplorer({ items, syncMeta }: ProjectExplorerProps) {
+export function ProjectExplorer({ items }: ProjectExplorerProps) {
   const pathname = usePathname();
   const { canHover, qualityMode } = useMotion();
 
@@ -381,23 +379,11 @@ export function ProjectExplorer({ items, syncMeta }: ProjectExplorerProps) {
 
       {/* Result count bar + contextual active filter reset */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h2 className="sr-only">Projects</h2>
-          <p aria-live="polite" className="text-xs text-[#A7ADB7]">
-            Showing <span className="font-mono font-semibold text-[#F2F0EC]">{filtered.length}</span>{" "}
-            of <span className="font-mono font-semibold text-[#F2F0EC]">{items.length}</span> projects
-          </p>
-          {syncMeta && (
-            <p
-              data-testid="catalog-sync-meta"
-              title={syncMeta.warning}
-              className="font-mono text-[11px] text-[#A7ADB7]"
-            >
-              · {syncMeta.status === "fallback" ? "Snapshot fallback" : "Synced GitHub"}{" "}
-              {syncMeta.syncedAt.slice(0, 10)} ({syncMeta.totalPublicRepos} public repos)
-            </p>
-          )}
-        </div>
+        <h2 className="sr-only">Projects</h2>
+        <p aria-live="polite" className="text-xs text-[#A7ADB7]">
+          Showing <span className="font-mono font-semibold text-[#F2F0EC]">{filtered.length}</span>{" "}
+          of <span className="font-mono font-semibold text-[#F2F0EC]">{items.length}</span> projects
+        </p>
 
         {hasActiveFilter && (
           <button

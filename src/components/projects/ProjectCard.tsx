@@ -59,6 +59,7 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const leadShot = project.screenshots[0];
   const isPortrait = leadShot ? leadShot.height > leadShot.width : false;
+  const isWideBanner = leadShot ? leadShot.width / leadShot.height >= 1.7 : false;
   const visibleTech = project.technologies.slice(0, 3);
   const extraTechCount = project.technologies.length - visibleTech.length;
   const actions = getProjectActions(project);
@@ -87,7 +88,9 @@ export function ProjectCard({
                   className={
                     isPortrait
                       ? "h-full w-full object-contain py-3"
-                      : "h-full w-full object-cover object-top"
+                      : isWideBanner
+                        ? "h-full w-full object-contain"
+                        : "h-full w-full object-cover object-top"
                   }
                 />
               </div>

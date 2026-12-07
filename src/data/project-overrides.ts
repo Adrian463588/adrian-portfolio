@@ -732,7 +732,15 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     category: "Desktop & Systems Engineering",
     technologies: ["Python", "FastAPI", "WebSockets", "Win32 API", "scrcpy", "W3C Pointer Events"],
     releaseUrl: "https://github.com/Adrian463588/ScreenSharingWindowsInput/releases/tag/v1.5.0",
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/tab-sign-banner.webp",
+        alt: "TabSign ScreenSharing and Windows S-Pen input bridge banner",
+        width: 1376,
+        height: 768,
+        caption: "TabSign repository banner",
+      },
+    ],
     personalContribution:
       "Built screen capture streamer, Win32 SendInput pointer injector with palm rejection and click deadzone filter, scrcpy lifecycle manager, and v1.5.0 release.",
     projectStatus: "released",
@@ -756,7 +764,15 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     secondaryCategories: ["Android & Mobile Development"],
     technologies: ["Python", "FastAPI", "WebSockets", "Android ADB", "Kotlin"],
     releaseUrl: "https://github.com/Adrian463588/PPTController/releases/tag/v1.3.3",
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/ppt-controller-banner.webp",
+        alt: "PPTController wireless presentation remote and laser overlay banner",
+        width: 1376,
+        height: 768,
+        caption: "PPTController repository banner",
+      },
+    ],
     personalContribution:
       "Built FastAPI WebSocket server, desktop laser overlay, anti-double-jump key debouncing, and companion Android remote APK.",
     projectStatus: "released",
@@ -1096,7 +1112,15 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     secondaryCategories: ["Desktop & Systems Engineering", "Android & Mobile Development"],
     technologies: ["Rust", "Tauri 2", "Kotlin Multiplatform", "Jetpack Compose", "SQLite", "UniFFI", "TypeScript"],
     releaseUrl: "https://github.com/Adrian463588/market-plus/releases/tag/v2.5.0",
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/market-plus-banner.webp",
+        alt: "Market Plus multi-asset market intelligence workstation banner",
+        width: 1280,
+        height: 640,
+        caption: "Market Plus repository banner",
+      },
+    ],
     personalContribution:
       "Built the shared Rust analytical engine with point-in-time SQLite WAL storage, UniFFI mobile bindings, Tauri 2 desktop workbench, Android KMP/Compose screens, and API permission guardrails rejecting trade/withdrawal keys.",
     projectStatus: "released",
@@ -1123,7 +1147,15 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     secondaryCategories: ["Desktop & Systems Engineering", "AI & Machine Learning"],
     technologies: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite FTS5", "SeaORM", "Ollama"],
     releaseUrl: "https://github.com/Adrian463588/genomeplus/releases/tag/v0.2.1",
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/genomeplus-banner.webp",
+        alt: "GenomePlus offline Windows bioinformatics and breeding workbench banner",
+        width: 1280,
+        height: 640,
+        caption: "GenomePlus repository banner",
+      },
+    ],
     personalContribution:
       "Architected the Rust/Tauri v2 desktop runtime, SeaORM SQLite WAL/FTS5 persistence, GRM/GBLUP quantitative genetics engine, and hidden Windows subprocess lifecycle management.",
     resultsAndLimitations:
@@ -1153,7 +1185,15 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     technologies: ["Kotlin", "Rust", "UniFFI", "Jetpack Compose", "Iced", "SQLite", "OCR"],
     releaseUrl: "https://github.com/Adrian463588/financeplus-indonesia/releases/tag/v0.3.0",
     hasCiWorkflow: true,
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/financeplus-indonesia-banner.webp",
+        alt: "FinancePlus Indonesia offline double-entry accounting banner",
+        width: 1280,
+        height: 714,
+        caption: "FinancePlus Indonesia repository banner",
+      },
+    ],
     personalContribution:
       "Built the double-entry Rust accounting core, UniFFI Android bridge, Windows desktop installer, Android Material 3 application, and automated DevSecOps release pipeline.",
     projectStatus: "released",
@@ -1181,7 +1221,15 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     technologies: ["Rust", "Tauri 2", "React", "TypeScript", "Windows 11", "DevSecOps"],
     releaseUrl: "https://github.com/Adrian463588/ShieldPlus/releases/tag/v0.1.0-alpha.7",
     hasCiWorkflow: true,
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/shield-plus-banner.webp",
+        alt: "ShieldPlus local-first Windows endpoint security companion banner",
+        width: 1376,
+        height: 768,
+        caption: "ShieldPlus repository banner",
+      },
+    ],
     personalContribution:
       "Built Rust scan/service core, Tauri v2 desktop dashboard, GitHub Actions CI verification, and alpha Windows x64 installer packaging.",
     resultsAndLimitations:
@@ -1211,7 +1259,15 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     technologies: ["Kotlin", "Rust", "Jetpack Compose", "LiteRT-LM", "Gemma 4", "Tuya LAN", "Infrared"],
     releaseUrl: "https://github.com/Adrian463588/RemotePlus/releases/tag/v0.7.0",
     hasCiWorkflow: true,
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/remote-plus-banner.webp",
+        alt: "RemotePlus offline universal IR, smart home hub, and local AI banner",
+        width: 1376,
+        height: 768,
+        caption: "RemotePlus repository banner",
+      },
+    ],
     personalContribution:
       "Developed stateful IR transmitter engines, local Tuya LAN device discovery/control, native Rust signal core, and offline bilingual command parser with optional Gemma 4 LiteRT-LM integration.",
     projectStatus: "released",
